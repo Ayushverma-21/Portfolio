@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    volumes:
+      - portfolio-data:/app/data
+    environment:
+      RESUME_UPLOAD_KEY: ${RESUME_UPLOAD_KEY:-}
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+
+volumes:
+  portfolio-data:

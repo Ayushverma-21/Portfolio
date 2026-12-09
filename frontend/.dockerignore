@@ -1,0 +1,8 @@
+node_modules
+dist
+.npm-cache
+.browser-check
+.env
+.env.*
+*.log
+.git
