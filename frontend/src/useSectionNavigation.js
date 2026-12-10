@@ -1,6 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { HOME_SECTION_IDS } from './siteNavigation.js';
 
-export const SECTION_IDS = ['home', 'work', 'about', 'resume', 'contact'];
+// Derived from the centralized navbar config (Home → About → Skills →
+// Projects → Training & Certifications → Contact) so scroll-spy order can
+// never drift from the nav. The auxiliary Résumé download section is not a
+// nav target, so it is intentionally absent: its previous section stays lit.
+export const SECTION_IDS = HOME_SECTION_IDS;
 
 export function activeSection(sections, line, atBottom) {
   if (atBottom) return sections.at(-1)?.id || 'home';

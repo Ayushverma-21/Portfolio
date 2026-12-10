@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { safeUrl } from '../profile.js';
+import { useGsapCardReveal } from '../animations/useGsapCardReveal.js';
 import { useGsapImageHover } from '../animations/useGsapImageHover.js';
 import OptionalLink from './OptionalLink.jsx';
 import { Reveal } from './Reveal.jsx';
@@ -25,20 +26,20 @@ const ASPECT_CLASSES = [
   'aspect-[16/10]',
 ];
 
-function ProjectCard({ project, index }) {
+export function ProjectCard({ project, index, layoutClass, reveal = true }) {
   const [imgFailed, setImgFailed] = useState(false);
   const cardRef = useRef(null);
   const screenshot = safeUrl(project.screenshot);
-  const layoutClass = GALLERY_LAYOUT[index] || 'md:col-span-6';
+  const resolvedLayoutClass = layoutClass ?? (GALLERY_LAYOUT[index] || 'md:col-span-6');
   const aspectClass = ASPECT_CLASSES[index] || 'aspect-[16/10]';
   const isFeatured = index === 0;
   const hasScreenshot = Boolean(screenshot && !imgFailed);
 
-  useGsapImageHover(cardRef, 'img', { scale: 1.02, duration: 0.45 });
+  useGsapCardReveal(cardRef, { enabled: reveal });
+  useGsapImageHover(cardRef, 'img');
 
-  return (
-    <Reveal delay={index * 70} className={`scroll-mt-10 ${layoutClass}`}>
-      <article ref={cardRef} id={`project-${project.id}`} className="group flex flex-col">
+  const card = (
+    <article ref={cardRef} id={`project-${project.id}`} data-gsap-project-card className="group flex flex-col">
       <div
         className={`relative overflow-hidden border border-hairline ${aspectClass} ${
           hasScreenshot
@@ -129,8 +130,15 @@ function ProjectCard({ project, index }) {
           </OptionalLink>
         </div>
       )}
-      </article>
-    </Reveal>
+    </article>
+  );
+
+  const wrapperClass = `scroll-mt-10 ${resolvedLayoutClass}`;
+
+  return reveal ? (
+    <Reveal delay={index * 70} className={wrapperClass}>{card}</Reveal>
+  ) : (
+    <div className={wrapperClass}>{card}</div>
   );
 }
 
@@ -145,9 +153,6 @@ export default function SelectedWorkSection({ projects, status, retry }) {
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col justify-between gap-4 border-t border-hairline pt-8 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted">
-              Selected work
-            </p>
             <h2
               id="work-title"
               className="mt-3 font-display text-3xl leading-[1.02] font-semibold tracking-[-0.03em] text-ink sm:text-5xl"

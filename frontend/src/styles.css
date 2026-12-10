@@ -22,8 +22,91 @@
 }
 
 :root { --nav-offset: 88px; }
-#home, #about, #work, #resume, #contact, #main, [id^="project-"] {
+#home, #about, #skills, #work, #training-certifications, #resume, #contact, #main, [id^="project-"] {
   scroll-margin-top: var(--nav-offset);
+}
+
+/* Footer: quiet GSAP underlines; content stays visible without motion. */
+[data-footer-underline] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+[data-footer-heading-underline] {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle two-line cursor-revealed watermark; inner layers never intercept input. */
+.footer-watermark {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-size: 110px;
+  --watermark-letter-spacing: 0.15em;
+  /* Distance from footer bottom up to the copyright divider (132px when the
+     bottom row is stacked on mobile, 82px from md up). The watermark centers
+     in the area above it, so the bottom row / Back to Top stay clear.
+     Absolute positioning keeps the footer height unchanged. */
+  --watermark-bottom-offset: 132px;
+  position: absolute;
+  left: 50%;
+  top: calc(50% - (var(--watermark-bottom-offset) / 2));
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  /* Lengthened with wide tracking so both lines reach the outer footer
+     columns (branding on the left, Connect on the right) without excess
+     height; glyphs still below the original 12rem single-line size. */
+  font-size: clamp(2.5rem, 11vw, 10rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: var(--watermark-letter-spacing);
+  text-align: center;
+  text-transform: uppercase;
+}
+.footer-watermark__base,
+.footer-watermark__spotlight {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.footer-watermark__line {
+  display: block;
+  white-space: nowrap;
+  /* Offsets the trailing letter-spacing so tracked lines stay optically centered. */
+  padding-left: var(--watermark-letter-spacing);
+}
+.footer-watermark__base { color: var(--color-ink); opacity: 0.02; }
+.footer-watermark__spotlight {
+  position: absolute;
+  inset: 0;
+  color: #c8461b; /* Existing hero-orange accent, softly revealed. */
+  text-shadow: 0 0 16px rgba(200, 70, 27, 0.32);
+  opacity: 0;
+  mask-image: radial-gradient(circle at var(--mouse-x) var(--mouse-y), black 0%, black calc(var(--spotlight-size) * 0.35), transparent var(--spotlight-size));
+  -webkit-mask-image: radial-gradient(circle at var(--mouse-x) var(--mouse-y), black 0%, black calc(var(--spotlight-size) * 0.35), transparent var(--spotlight-size));
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+@media (min-width: 768px) {
+  .footer-watermark { --watermark-bottom-offset: 82px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-content footer *,
+  footer.page-transition-content * { transition: none !important; }
+
+  .footer-watermark__spotlight { opacity: 0 !important; }
+
+  [data-footer-nav] a:hover [data-footer-underline],
+  [data-footer-nav] a:focus-visible [data-footer-underline] { transform: scaleX(1); }
 }
 .portfolio-navbar { z-index: 40; width: 100%; }
 .portfolio-navbar--fixed {
@@ -36,24 +119,20 @@
 
 /* Original orange, portrait-led hero. Keep content in flow on small screens. */
 .hero-original { min-height: min(100dvh, 980px); background: linear-gradient(125deg, #a83312, #b83d17 55%, #c8461b); }
-.hero-original-grid { position: absolute; inset: 0 48px; max-width: 1304px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid #ffffff20; pointer-events: none; }
-.hero-original-grid span { border-right: 1px solid #ffffff20; }
 .hero-original-watermark { position: absolute; top: 94px; left: 0; width: 100%; text-align: center; font-family: var(--font-display); font-size: clamp(8rem, 19vw, 17.5rem); font-weight: 800; line-height: .85; letter-spacing: -.04em; color: #ffffff1c; pointer-events: none; }
 .hero-original-content { position: relative; width: 100%; max-width: 1400px; min-height: 660px; flex: 1; margin: auto; padding: 24px 48px 36px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; }
 .hero-original-portrait { position: absolute; inset: auto 0 0; height: 88%; display: flex; justify-content: center; pointer-events: none; }
 .hero-original-portrait img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 24px 48px #00000035); }
-.hero-original-intro { position: relative; z-index: 2; grid-column: span 4; align-self: center; padding: 0 20px 40px 0; }
-.hero-original-role { max-width: 320px; font-size: 14px; line-height: 1.6; font-weight: 650; text-transform: uppercase; letter-spacing: .12em; }
-.hero-original-description { max-width: 320px; margin-top: 16px; font-size: 16px; line-height: 1.65; }
+.hero-original-intro { position: relative; z-index: 2; grid-column: span 5; align-self: center; padding: 0 20px 40px 0; }
+.hero-original-role { max-width: 480px; font-size: clamp(1.5rem, 1rem + 1vw, 2.125rem); line-height: 1.2; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+/* Wider than the former 320px cap on large screens, but viewport-scaled so
+   the copy extends toward — never over — the centred portrait. */
+.hero-original-description { max-width: min(460px, 31vw); margin-top: 20px; font-size: 16px; line-height: 1.65; }
 .hero-original-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
 .hero-original-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 20px; background: white; color: #a83312; border-radius: 100px; font-size: 14px; font-weight: 650; transition: background 180ms; }
 .hero-original-button:hover { background: #f1e6e0; }
 .hero-original-social { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
 .hero-original-social:hover { text-decoration: underline; text-underline-offset: 4px; }
-.hero-original-aside { position: relative; z-index: 2; grid-column: 9 / 13; grid-row: 1 / 3; display: flex; flex-direction: column; align-items: end; justify-content: space-between; padding-top: 40px; }
-.hero-original-preview { width: 208px; padding: 8px; background: white; color: var(--color-ink); }
-.hero-original-preview img { aspect-ratio: 4 / 3; object-fit: contain; }
-.hero-original-preview span { display: block; padding-top: 8px; font-size: 14px; }
 .hero-original-contact { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--color-charcoal); box-shadow: 0 16px 36px #0003; }
 .hero-original-contact > img { width: 48px; height: 48px; object-fit: cover; object-position: top; background: var(--color-burnt); }
 .hero-original-contact span span, .hero-original-contact strong { display: block; font-size: 14px; }
@@ -66,14 +145,6 @@
   bottom: 20px;
   z-index: 20;
 }
-.hero-original-contact--drawer {
-  display: none;
-  width: 100%;
-  max-width: 320px;
-  border: 1px solid #ffffff1f;
-  background: var(--color-charcoal-soft);
-}
-.hero-original-drawer-contact { display: none; }
 @media (min-width: 640px) {
   .hero-original-contact--floating { display: flex; }
 }
@@ -83,18 +154,13 @@
 @media (min-width: 1024px) {
   .hero-original-contact--floating { right: 48px; bottom: 36px; }
 }
-@media (max-width: 639px) {
-  .hero-original-drawer-contact { display: block; }
-  .hero-original-contact--drawer { display: flex; }
-}
 .hero-original-heading { position: relative; z-index: 2; grid-column: 1 / 9; grid-row: 2; }
 .hero-original-heading p { font-size: 14px; margin-bottom: 12px; letter-spacing: .08em; }
 .hero-original-heading h1 { font-family: var(--font-display); font-size: clamp(4rem, min(9vw, 11dvh), 7.75rem); line-height: .9; font-weight: 700; text-transform: uppercase; letter-spacing: -.04em; text-shadow: 0 6px 28px #691c0a59; }
-.hero-original-heading h1 span { display: block; }
+.hero-original-heading h1 > span { display: block; }
 @media (max-width: 1023px) {
-  .hero-original-grid, .hero-original-watermark { display: none; }
+  .hero-original-watermark { display: none; }
   .hero-original-role, .hero-original-description { max-width: 560px; }
-  .hero-original-aside--empty { display: none; }
 }
 
 /* Tablet: keep the portrait in flow above the heading. */
@@ -111,7 +177,6 @@
   }
   .hero-original-heading { order: 2; margin-top: 6px; }
   .hero-original-heading h1 { font-size: clamp(3.5rem, 12vw, 7rem); }
-  .hero-original-aside { order: 3; padding-top: 28px; align-items: start; gap: 24px; }
 }
 
 /* Mobile: portrait is pinned to the bottom and the heading sits over its fade. */
@@ -178,13 +243,12 @@
     font-size: clamp(3rem, 13.5vw, 6rem);
     text-shadow: 0 4px 24px #3d1206cc;
   }
-  .hero-original-aside { display: none; }
 }
 
 /* Short phones: tighten the copy so the oversized portrait never covers it. */
 @media (max-width: 767px) and (max-height: 700px) {
   .hero-original-content { padding-top: 18px; }
-  .hero-original-role { font-size: 11px; line-height: 1.4; }
+  .hero-original-role { font-size: clamp(1rem, 4.5vw, 1.125rem); line-height: 1.3; }
   .hero-original-description { margin-top: 10px; font-size: 13px; line-height: 1.5; }
   .hero-original-actions { margin-top: 14px; gap: 12px; }
   .hero-original-button { min-height: 38px; padding: 9px 16px; font-size: 13px; }
@@ -206,6 +270,22 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-navbar *, #hero-menu-drawer, #hero-menu-drawer * { transition: none !important; }
+}
+
+/* Floating navigation menu: gentle availability glow and a thin, theme-matched
+   scrollbar that only appears when the panel genuinely needs to scroll. */
+.menu-status-dot { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.45); animation: menu-status-glow 2.6s ease-out infinite; }
+@keyframes menu-status-glow {
+  0% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.45); }
+  70% { box-shadow: 0 0 0 7px rgb(74 222 128 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0); }
+}
+.menu-panel-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+.menu-panel-scroll::-webkit-scrollbar { width: 6px; }
+.menu-panel-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.18); border-radius: 999px; }
+.menu-panel-scroll::-webkit-scrollbar-track { background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-status-dot { animation: none; }
 }
 
 @layer base {

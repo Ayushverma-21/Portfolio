@@ -6,6 +6,9 @@ export const profile = {
     "https://github.com/ayushverma21-dev"
   ],
   "linkedin": "https://www.linkedin.com/in/ayush-verma-850919257/",
+  "x": "https://x.com/AyushVerma7084",
+  "facebook": "https://www.facebook.com/profile.php?id=100079740956836",
+  "instagram": "https://www.instagram.com/ayush__2104/",
   "email": [
     "ayushverma.aitm@gmail.com",
     "vermaayush6387@gmail.com"
@@ -143,61 +146,6 @@ export const featuredProjectIds = [
   "techmart",
   "trackmyfin",
   "journalapp"
-];
-
-export const education = {
-  "degree": "B.Tech in Computer Science and Engineering",
-  "institution": "Axis Institute of Technology and Management, Kanpur",
-  "period": "2022–2026",
-  "cgpa": "8.32",
-  "training": "Java Full Stack Development",
-  "provider": "JSpiders",
-  "trainingPeriod": "March–September 2025",
-  "trainingDescription": "Project-based training in Java full-stack development."
-};
-
-export const skillGroups = [
-  {
-    "title": "Backend",
-    "items": [
-      "Java",
-      "Spring Boot",
-      "REST APIs",
-      "SQL",
-      "Go",
-      "Kafka"
-    ]
-  },
-  {
-    "title": "Frontend",
-    "items": [
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "Redux",
-      "Bootstrap",
-      "Tailwind CSS"
-    ]
-  },
-  {
-    "title": "Databases",
-    "items": [
-      "MySQL",
-      "PostgreSQL",
-      "MongoDB",
-      "Redis"
-    ]
-  },
-  {
-    "title": "DevOps",
-    "items": [
-      "Docker",
-      "Kubernetes",
-      "Git",
-      "Maven",
-      "MinIO"
-    ]
-  }
 ];
 
 export const technicalFocus = [

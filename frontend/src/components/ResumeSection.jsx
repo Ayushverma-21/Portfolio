@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRequestTimeout } from '../apiClient.js';
+import SplitActionButton from './SplitActionButton.jsx';
 import {
   checkResumeAvailability,
   RESUME_DOWNLOAD_NAME,
@@ -14,7 +15,6 @@ import {
   FileCheckIcon,
   FileTextIcon,
   KeyIcon,
-  LoaderIcon,
   UploadIcon,
 } from './Icons.jsx';
 
@@ -27,6 +27,7 @@ export default function ResumeSection() {
   const [submitState, setSubmitState] = useState('idle');
   const [downloadVersion, setDownloadVersion] = useState(0);
   const fileInputRef = useRef(null);
+  const isSubmitting = submitState === 'submitting';
 
   useEffect(() => {
     const controller = new AbortController();
@@ -213,21 +214,17 @@ export default function ResumeSection() {
             />
           </div>
 
-          <button
+          <SplitActionButton
             type="submit"
-            disabled={submitState === 'submitting'}
-            aria-busy={submitState === 'submitting'}
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
             className="group inline-flex w-fit items-center border border-ink bg-ink pl-5 text-xs font-semibold tracking-[0.14em] uppercase text-white shadow-sm transition hover:border-burnt hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+            icon={UploadIcon}
+            loading={isSubmitting}
+            loadingChildren="Uploading…"
           >
-            <span className="pr-4">{submitState === 'submitting' ? 'Uploading…' : 'Upload Resume'}</span>
-            <span className="flex h-10 w-10 items-center justify-center bg-burnt text-white transition group-hover:bg-burnt-bright">
-              {submitState === 'submitting' ? (
-                <LoaderIcon size={16} className="animate-spin" />
-              ) : (
-                <UploadIcon size={16} />
-              )}
-            </span>
-          </button>
+            Upload Resume
+          </SplitActionButton>
 
           <div role="status" aria-live="polite" className="min-h-4 text-xs">
             {message && (

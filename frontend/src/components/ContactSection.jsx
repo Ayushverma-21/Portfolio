@@ -1,16 +1,17 @@
-import { useRef, useState } from 'react';
-import { createRequestTimeout } from '../apiClient.js';
+import { useRef } from 'react';
 import { contactLinks, githubLinks } from '../contact.js';
+import { useContactForm } from '../useContactForm.js';
+import { useGsapHoverLift } from '../animations/useGsapHoverLift.js';
 import { useGsapScrollReveal } from '../animations/useGsapScrollReveal.js';
-import { submitContactMessage, validateContactForm } from '../contactApi.js';
 import OptionalLink from './OptionalLink.jsx';
+import SplitActionButton from './SplitActionButton.jsx';
+import WhatsAppButton from './common/WhatsAppButton.jsx';
 import {
   AlertCircleIcon,
   CheckCircleIcon,
   FileTextIcon,
   GithubIcon,
   LinkedinIcon,
-  LoaderIcon,
   MailIcon,
   MessageSquareIcon,
   PhoneIcon,
@@ -40,62 +41,23 @@ function ContactField({ id, label, icon: Icon, error, optional = false, children
 
 export default function ContactSection({ profile }) {
   const sectionRef = useRef(null);
-  const [values, setValues] = useState({ name: '', email: '', subject: '', message: '' });
-  const [errors, setErrors] = useState({});
-  const [submitState, setSubmitState] = useState({ status: 'idle', message: '' });
+  const {
+    values,
+    errors,
+    submitState,
+    handleSubmit,
+    handleChange,
+    isSubmitting,
+  } = useContactForm();
 
-  useGsapScrollReveal(sectionRef, '[data-gsap-contact]', { y: 20, duration: 0.55, stagger: 0.08 });
+  useGsapScrollReveal(sectionRef, '[data-gsap-contact]');
+  useGsapHoverLift(sectionRef, '[data-gsap-contact-links] a', { scale: 1.02, lift: -1 });
 
   const {
     emailLinks,
     phone: phoneNumber,
     phoneHref,
   } = contactLinks(profile);
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const validationErrors = validateContactForm(values);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setSubmitState({ status: 'error', message: 'Please fix the highlighted fields.' });
-      return;
-    }
-
-    setErrors({});
-    setSubmitState({ status: 'submitting', message: 'Sending your message…' });
-
-    const request = createRequestTimeout(10000);
-
-    try {
-      const result = await submitContactMessage(values, request.signal);
-      setValues({ name: '', email: '', subject: '', message: '' });
-      setSubmitState({
-        status: 'success',
-        message: result?.message || 'Thanks for reaching out. Your message has been saved.',
-      });
-    } catch (error) {
-      setErrors(error.fieldErrors || {});
-      setSubmitState({
-        status: 'error',
-        message:
-          error.name === 'AbortError'
-            ? 'Request timed out. Please try again.'
-            : error.message || 'Could not send message. Please try again.',
-      });
-    } finally {
-      request.clear();
-    }
-  }
-
-  function handleChange(field) {
-    return (event) => {
-      const nextValue = event.target.value;
-      setValues((prev) => ({ ...prev, [field]: nextValue }));
-      if (errors[field]) {
-        setErrors((prev) => ({ ...prev, [field]: undefined }));
-      }
-    };
-  }
 
   return (
     <section
@@ -147,7 +109,7 @@ export default function ContactSection({ profile }) {
                   {address}
                 </a>
               ))}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+              <div data-gsap-contact-links className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
                 {githubLinks(profile.github).map(({ url, label }) => (
                   <OptionalLink
                     key={url}
@@ -170,6 +132,8 @@ export default function ContactSection({ profile }) {
                   Résumé
                 </a>
               </div>
+
+              <WhatsAppButton variant="contact" className="mt-2" />
             </div>
           </div>
 
@@ -257,22 +221,16 @@ export default function ContactSection({ profile }) {
             </ContactField>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <button
+              <SplitActionButton
                 type="submit"
-                disabled={submitState.status === 'submitting'}
+                disabled={isSubmitting}
                 className="group inline-flex items-center border border-ink bg-ink pl-5 text-xs font-semibold tracking-[0.14em] uppercase text-white transition hover:border-burnt disabled:cursor-not-allowed disabled:opacity-60"
+                icon={SendIcon}
+                loading={isSubmitting}
+                loadingChildren="Sending…"
               >
-                <span className="pr-4">
-                  {submitState.status === 'submitting' ? 'Sending…' : 'Send message'}
-                </span>
-                <span className="flex h-10 w-10 items-center justify-center bg-burnt text-white transition group-hover:bg-burnt-bright">
-                  {submitState.status === 'submitting' ? (
-                    <LoaderIcon size={16} className="animate-spin" />
-                  ) : (
-                    <SendIcon size={16} />
-                  )}
-                </span>
-              </button>
+                Send message
+              </SplitActionButton>
 
               <div role="status" aria-live="polite" className="text-xs">
                 {submitState.status === 'success' && (

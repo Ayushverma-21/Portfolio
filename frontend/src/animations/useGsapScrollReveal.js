@@ -1,44 +1,71 @@
 import { useGSAP } from '@gsap/react';
-import { gsap, prefersReducedMotion, ScrollTrigger } from './registerGsap.js';
+import { gsap, ScrollTrigger } from './registerGsap.js';
+import {
+  BREAKPOINT_QUERIES,
+  isAwaitingScroll,
+  motionPresetFor,
+} from './animationPresets.js';
 
 /**
  * Adds a reusable, transform-and-opacity scroll reveal inside a scoped container.
- * Existing animations are left intact; callers should target previously static content.
+ * Existing animations are left intact; callers should target previously static
+ * content. Content at or above the fold is never hidden, so a failed trigger
+ * can never leave the page blank.
  */
 export function useGsapScrollReveal(scopeRef, selector, options = {}) {
-  const {
-    y = 24,
-    duration = 0.65,
-    stagger = 0.06,
-    start = 'top 84%',
-    ease = 'power2.out',
-  } = options;
+  const { start, ease = 'power2.out' } = options;
 
   useGSAP(() => {
     const scope = scopeRef.current;
-    if (!scope || prefersReducedMotion()) return;
+    if (!scope) return;
 
     const targets = gsap.utils.toArray(selector, scope);
     if (!targets.length) return;
 
-    gsap.set(targets, { autoAlpha: 0, y });
+    const motionMedia = gsap.matchMedia();
 
-    ScrollTrigger.batch(targets, {
-      start,
-      once: true,
-      onEnter: (batch) => {
-        gsap.to(batch, {
-          autoAlpha: 1,
-          y: 0,
-          duration,
-          stagger,
+    motionMedia.add(BREAKPOINT_QUERIES, (context) => {
+      const preset = motionPresetFor(context.conditions).reveal;
+      const pending = targets.filter((element) => isAwaitingScroll(element));
+      const visible = targets.filter((element) => !pending.includes(element));
+
+      if (pending.length) gsap.set(pending, { autoAlpha: 0, y: preset.y });
+
+      // Anything already on screen (or scrolled past, e.g. a deep link) gets
+      // a direct entrance instead of waiting for an intersection that will
+      // never happen.
+      if (visible.length) {
+        gsap.from(visible, {
+          autoAlpha: 0,
+          y: preset.y,
+          duration: preset.duration,
+          stagger: preset.stagger,
           ease,
-          overwrite: 'auto',
           clearProps: 'opacity,visibility,transform',
         });
-      },
+      }
+
+      if (pending.length) {
+        ScrollTrigger.batch(pending, {
+          start: start ?? preset.start,
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, {
+              autoAlpha: 1,
+              y: 0,
+              duration: preset.duration,
+              stagger: preset.stagger,
+              ease,
+              overwrite: 'auto',
+              clearProps: 'opacity,visibility,transform',
+            });
+          },
+        });
+      }
+
+      ScrollTrigger.refresh();
     });
 
-    ScrollTrigger.refresh();
+    return () => motionMedia.revert();
   }, { scope: scopeRef });
 }
