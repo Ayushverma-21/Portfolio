@@ -1,9 +1,7 @@
 **/target/
-**/data/
+/backend/data/
 **/.env
 **/.env.*
 !**/.env.example
 **/*.log
 .m2/
-gsharp/bin/
-gsharp/obj/
