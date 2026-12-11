@@ -12,6 +12,11 @@ export function contactDevPlugin() {
       for (const key of ['RESEND_API_KEY', 'RESEND_FROM_EMAIL', 'CONTACT_TO_EMAIL']) {
         if (env[key] !== undefined) process.env[key] = env[key];
       }
+      const missing = ['RESEND_API_KEY', 'RESEND_FROM_EMAIL', 'CONTACT_TO_EMAIL']
+        .filter((key) => !process.env[key]?.trim());
+      server.config.logger.info(missing.length
+        ? `[contact] Missing local settings: ${missing.join(', ')}`
+        : '[contact] Local email settings loaded.');
 
       server.middlewares.use(async (req, res, next) => {
         if (req.url?.split('?')[0] !== '/api/send-email') return next();
