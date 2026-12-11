@@ -6,7 +6,7 @@ const SPOTLIGHT_EASE = 'power3.out';
 const SPOTLIGHT_DURATION = 0.35;
 const FADE_DURATION = 0.25;
 // Peak reveal kept translucent so hovered letters stay subtle, never solid.
-const SPOTLIGHT_OPACITY = 0.35;
+const SPOTLIGHT_OPACITY = 0.6;
 
 /** Cursor-reveal mask for the stacked two-line watermark; rect-relative coords cover both lines without offset math, and no React state is kept per mousemove. Fine-pointer + no-preference gating (SPOTLIGHT_QUERY) keeps touch and reduced-motion on the static layer only. */
 export function useCursorSpotlight(scopeRef) {
@@ -35,7 +35,7 @@ export function useCursorSpotlight(scopeRef) {
       const setSpotlightSize = () => {
         // Scaled to the enlarged two-line glyphs so only letters near the
         // cursor illuminate, while the falloff still blends across lines.
-        const size = window.innerWidth >= 1024 ? 170 : 110;
+        const size = window.innerWidth >= 1024 ? 230 : 150;
         gsap.set(watermark, { '--spotlight-size': `${size}px` });
       };
 

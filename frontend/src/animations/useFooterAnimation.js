@@ -60,6 +60,7 @@ export function useFooterAnimation(scopeRef) {
       const dividers = all('[data-footer-divider]');
       const headingUnderlines = all('[data-footer-heading-underline]');
       const bottom = q('[data-footer-bottom]');
+      const watermark = q('[data-footer-watermark]');
       const revealLinks = [...navLinks, ...socialLinks];
 
       let split = null;
@@ -178,6 +179,23 @@ export function useFooterAnimation(scopeRef) {
           bottom,
           { autoAlpha: 0, y: travel * 0.5, duration: contentDuration },
           '-=0.3',
+        );
+      }
+
+      // Page-end watermark entrance: letters fade in and settle their spacing
+      // as the footer arrives. Opacity/spacing only — the CSS centering
+      // transform on the watermark is never touched.
+      if (watermark) {
+        timeline.fromTo(
+          watermark,
+          { autoAlpha: 0, '--watermark-letter-spacing': '0.3em' },
+          {
+            autoAlpha: 1,
+            '--watermark-letter-spacing': '0.15em',
+            duration: 1.1,
+            ease: 'power3.out',
+          },
+          0.3,
         );
       }
 
@@ -303,6 +321,40 @@ export function useFooterAnimation(scopeRef) {
         listen(socialIcon, 'blur', leave);
       }
 
+      // Page-end line: fills left-to-right as the footer scrolls through the
+      // viewport, completing exactly when the page bottom is reached.
+      const endLine = scope.querySelector('[data-footer-end-line]');
+      const hoverWatermark = scope.querySelector('[data-footer-watermark]');
+      let endLineTween = null;
+      if (endLine) {
+        endLineTween = gsap.fromTo(endLine, { scaleX: 0 }, {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: scope,
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: 0.3,
+          },
+        });
+        tweens.push(endLineTween);
+      }
+
+      // Hovering (or focusing within) the page-end footer zone wakes the
+      // watermark spacing and brightens the end line.
+      const onEndEnter = () => {
+        if (hoverWatermark) to(hoverWatermark, { '--watermark-letter-spacing': '0.22em', duration: 0.45 });
+        to(endLine, { opacity: 1, duration: 0.3 });
+      };
+      const onEndLeave = () => {
+        if (hoverWatermark) to(hoverWatermark, { '--watermark-letter-spacing': '0.15em', duration: 0.45 });
+        to(endLine, { opacity: 0.7, duration: 0.3 });
+      };
+      listen(scope, 'mouseenter', onEndEnter);
+      listen(scope, 'mouseleave', onEndLeave);
+      listen(scope, 'focusin', onEndEnter);
+      listen(scope, 'focusout', onEndLeave);
+
       // Back to Top: subtle arrow lift; scrolling itself is handled by BackToTop.
       const backToTop = scope.querySelector('[data-footer-back-to-top]');
       const backArrow = scope.querySelector('[data-footer-back-to-top-arrow]');
@@ -318,6 +370,9 @@ export function useFooterAnimation(scopeRef) {
           element.removeEventListener(type, handler);
         }
         for (const tween of tweens) tween.kill();
+        endLineTween?.scrollTrigger?.kill();
+        if (hoverWatermark) gsap.set(hoverWatermark, { '--watermark-letter-spacing': '0.15em' });
+        if (endLine) gsap.set(endLine, { opacity: 0.7 });
         if (ctaArrow) gsap.set(ctaArrow, { x: 0, y: 0 });
         if (backArrow) gsap.set(backArrow, { y: 0 });
         if (socialIcons.length) gsap.set(socialIcons, { scale: 1 });

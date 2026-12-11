@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { profile, projects as catalog } from './profile.js';
-import { RESUME_URL } from './resumeApi.js';
+import { RESUME_DOWNLOAD_ENDPOINT } from './resumeApi.js';
 import Hero from './components/Hero.jsx';
 import AboutSection from './components/AboutSection.jsx';
 import SelectedWorkSection from './components/SelectedWorkSection.jsx';
@@ -10,16 +10,18 @@ import TrainingCertifications from './components/TrainingCertifications.jsx';
 import Footer from './components/Footer.jsx';
 import PageTransition from './components/PageTransition.jsx';
 import FloatingWhatsApp from './components/common/FloatingWhatsApp.jsx';
+import OwnerDownloadProvider from './components/OwnerDownloadProvider.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import { useGsapMicroInteractions } from './animations/useGsapMicroInteractions.js';
 
 export default function App() {
   useGsapMicroInteractions();
   const projects = catalog;
-  const navProfile = { ...profile, resume: RESUME_URL };
+  const navProfile = { ...profile, resume: RESUME_DOWNLOAD_ENDPOINT };
 
   return (
     <BrowserRouter>
+      <OwnerDownloadProvider>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
@@ -66,6 +68,7 @@ export default function App() {
 
       {/* Centralized optional floating WhatsApp launcher; disabled by default. */}
       <FloatingWhatsApp />
+      </OwnerDownloadProvider>
     </BrowserRouter>
   );
 }

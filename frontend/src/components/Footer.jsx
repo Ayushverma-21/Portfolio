@@ -36,6 +36,13 @@ export default function Footer({ profile = defaultProfile } = {}) {
       </div>
 
       <FooterWatermark text={name.toUpperCase()} />
+
+      {/* Page-end progress line: fills as the footer reaches the bottom of the viewport. */}
+      <div
+        aria-hidden="true"
+        data-footer-end-line
+        className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-burnt-deep via-burnt to-burnt-bright opacity-70"
+      />
     </footer>
   );
 }

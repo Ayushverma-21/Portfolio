@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { contactLinks } from '../contact.js';
 import { EDUCATION } from '../education.js';
-import { RESUME_DOWNLOAD_NAME } from '../resumeApi.js';
+import { useOwnerDownload } from './OwnerDownloadProvider.jsx';
 import { createWhatsAppUrl } from '../utils/whatsapp.js';
 import { useNavigationMenuAnimation } from '../animations/useNavigationMenuAnimation.js';
 import SiteLogo from './SiteLogo.jsx';
@@ -32,6 +32,7 @@ const SOCIAL_BUTTON_CLASS =
 export default function NavigationMenu({ open, navItems, profile, resumeUrl, onClose, onNavigate, onExited }) {
   const restoreFocusRef = useRef(false);
   const closeButtonRef = useRef(null);
+  const openOwnerDownload = useOwnerDownload();
   const { mounted, backdropRef, panelRef } = useNavigationMenuAnimation({
     open,
     restoreFocusRef,
@@ -44,6 +45,8 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
     closeButtonRef.current?.focus({ preventScroll: true });
 
     const onKey = (event) => {
+      // The owner-password dialog can open above this drawer; let it own keys while visible.
+      if (event.target instanceof Element && event.target.closest('[data-owner-download-dialog]')) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         restoreFocusRef.current = true;
@@ -276,14 +279,15 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
 
               {resumeUrl && (
                 <div data-menu-reveal className="mt-6">
-                  <a
-                    href={resumeUrl}
-                    download={RESUME_DOWNLOAD_NAME}
+                  <button
+                    type="button"
+                    onClick={(event) => openOwnerDownload(event.currentTarget)}
+                    aria-label="Download résumé (owner password required)"
                     className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[11px] font-semibold tracking-[0.12em] text-charcoal uppercase transition-[background-color,color] duration-200 hover:bg-burnt-bright hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
                   >
                     <DownloadIcon size={15} />
                     Download Résumé
-                  </a>
+                  </button>
                 </div>
               )}
             </aside>

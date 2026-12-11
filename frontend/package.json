@@ -7,7 +7,8 @@
     "test": "node scripts/check-api.mjs && node scripts/check-navigation.mjs && node scripts/check-whatsapp.mjs",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "generate:resume-preview": "python scripts/generate-resume-preview.py"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useSectionNavigation } from '../useSectionNavigation.js';
 import { safeUrl } from '../profile.js';
-import { RESUME_DOWNLOAD_NAME } from '../resumeApi.js';
+import { useOwnerDownload } from './OwnerDownloadProvider.jsx';
 import { useGsapMediaReveal } from '../animations/useGsapMediaReveal.js';
 import { useGsapSplitTextReveal } from '../animations/useGsapSplitTextReveal.js';
 import { useNavbarEntrance } from '../animations/useNavbarEntrance.js';
@@ -11,6 +11,7 @@ import PortfolioNavbar from './PortfolioNavbar.jsx';
 
 export default function Hero({ profile, projectCount = 4 }) {
   const { transitionTo } = usePageTransition();
+  const openOwnerDownload = useOwnerDownload();
   const [portraitFailed, setPortraitFailed] = useState(false);
   const heroRef = useRef(null);
   const { activeId, height, barRef } = useSectionNavigation();
@@ -66,7 +67,16 @@ export default function Hero({ profile, projectCount = 4 }) {
             >
               View Projects
             </a>
-            {resumeUrl && <a href={resumeUrl} download={RESUME_DOWNLOAD_NAME} className="hero-original-button">Download Resume</a>}
+            {resumeUrl && (
+              <button
+                type="button"
+                className="hero-original-button"
+                aria-label="Download résumé (owner password required)"
+                onClick={(event) => openOwnerDownload(event.currentTarget)}
+              >
+                Download Resume
+              </button>
+            )}
           </div>
         </div>
         <div className="hero-original-heading animate-hero-rise">
