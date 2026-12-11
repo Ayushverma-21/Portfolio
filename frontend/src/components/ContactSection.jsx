@@ -34,7 +34,7 @@ function ContactField({ id, label, icon: Icon, error, optional = false, children
         {optional && <span className="font-normal text-ink-subtle">(optional)</span>}
       </label>
       {children}
-      {error && <p className={FIELD_ERROR_CLASS}>{error}</p>}
+      {error && <p id={`${id}-error`} className={FIELD_ERROR_CLASS}>{error}</p>}
     </div>
   );
 }
@@ -141,8 +141,21 @@ export default function ContactSection({ profile }) {
             noValidate
             data-gsap-contact
             onSubmit={handleSubmit}
+            aria-busy={isSubmitting}
             className="flex flex-col gap-5 rounded-sm border border-hairline bg-paper-alt p-6 shadow-sm sm:p-8 lg:col-span-6 lg:col-start-7"
           >
+            <div hidden aria-hidden="true">
+              <label htmlFor="contact-website">Leave this field empty</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={values.website}
+                onChange={handleChange('website')}
+              />
+            </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <ContactField
                 id="contact-name"
@@ -158,6 +171,10 @@ export default function ContactSection({ profile }) {
                   value={values.name}
                   onChange={handleChange('name')}
                   aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "contact-name-error" : undefined}
+                  maxLength={100}
+                  disabled={isSubmitting}
+                  required
                   className={FIELD_INPUT_CLASS}
                   placeholder="Your name"
                 />
@@ -177,6 +194,10 @@ export default function ContactSection({ profile }) {
                   value={values.email}
                   onChange={handleChange('email')}
                   aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "contact-email-error" : undefined}
+                  maxLength={160}
+                  disabled={isSubmitting}
+                  required
                   className={FIELD_INPUT_CLASS}
                   placeholder="you@example.com"
                 />
@@ -197,6 +218,9 @@ export default function ContactSection({ profile }) {
                 value={values.subject}
                 onChange={handleChange('subject')}
                 aria-invalid={Boolean(errors.subject)}
+                aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
+                maxLength={160}
+                disabled={isSubmitting}
                 className={FIELD_INPUT_CLASS}
                 placeholder="Role or project inquiry"
               />
@@ -215,6 +239,10 @@ export default function ContactSection({ profile }) {
                 value={values.message}
                 onChange={handleChange('message')}
                 aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                maxLength={2000}
+                disabled={isSubmitting}
+                required
                 className={`${FIELD_INPUT_CLASS} resize-y`}
                 placeholder="Tell me about the role or project…"
               />
@@ -232,7 +260,8 @@ export default function ContactSection({ profile }) {
                 Send message
               </SplitActionButton>
 
-              <div role="status" aria-live="polite" className="text-xs">
+              <div role="status" aria-live="polite" aria-atomic="true" className="text-xs">
+                {isSubmitting && <span className="sr-only">Sending your message...</span>}
                 {submitState.status === 'success' && (
                   <p className="inline-flex items-start gap-2 font-medium text-ink">
                     <CheckCircleIcon size={14} className="mt-px text-burnt" />

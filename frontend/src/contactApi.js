@@ -26,7 +26,7 @@ export function validateContactForm(values) {
 }
 
 export async function submitContactMessage(values, signal) {
-  const response = await fetch('/api/contact', {
+  const response = await fetch('/api/send-email', {
     method: 'POST',
     signal,
     headers: {
@@ -38,6 +38,7 @@ export async function submitContactMessage(values, signal) {
       email: (values.email || '').trim(),
       subject: (values.subject || '').trim(),
       message: (values.message || '').trim(),
+      website: values.website || '',
     }),
   });
 

@@ -1,16 +1,18 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { createRequestTimeout } from './apiClient.js';
 import { submitContactMessage, validateContactForm } from './contactApi.js';
 
-const EMPTY_VALUES = { name: '', email: '', subject: '', message: '' };
+const EMPTY_VALUES = { name: '', email: '', subject: '', message: '', website: '' };
 
 export function useContactForm() {
+  const sendingRef = useRef(false);
   const [values, setValues] = useState(EMPTY_VALUES);
   const [errors, setErrors] = useState({});
   const [submitState, setSubmitState] = useState({ status: 'idle', message: '' });
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (sendingRef.current) return;
     const validationErrors = validateContactForm(values);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -18,17 +20,18 @@ export function useContactForm() {
       return;
     }
 
+    sendingRef.current = true;
     setErrors({});
     setSubmitState({ status: 'submitting', message: 'Sending your message…' });
 
-    const request = createRequestTimeout(10000);
+    const request = createRequestTimeout(30000);
 
     try {
       const result = await submitContactMessage(values, request.signal);
       setValues(EMPTY_VALUES);
       setSubmitState({
         status: 'success',
-        message: result?.message || 'Thanks for reaching out. Your message has been saved.',
+        message: result?.message || 'Thanks for reaching out. Your message has been sent.',
       });
     } catch (error) {
       setErrors(error.fieldErrors || {});
@@ -41,6 +44,7 @@ export function useContactForm() {
       });
     } finally {
       request.clear();
+      sendingRef.current = false;
     }
   }
 
