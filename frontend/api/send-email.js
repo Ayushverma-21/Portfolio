@@ -51,6 +51,11 @@ export default async function handler(req, res) {
   const from = process.env.RESEND_FROM_EMAIL?.trim();
   const to = process.env.CONTACT_TO_EMAIL?.trim();
   if (!apiKey || !from || !to) {
+    console.error('Contact email configuration missing:', [
+      !apiKey && 'RESEND_API_KEY',
+      !from && 'RESEND_FROM_EMAIL',
+      !to && 'CONTACT_TO_EMAIL',
+    ].filter(Boolean).join(', '));
     return res.status(503).json({ detail: 'Email is not configured yet. Please use the contact details alongside this form.' });
   }
 
@@ -64,6 +69,10 @@ export default async function handler(req, res) {
       text: `Name: ${fields.name}\nEmail: ${fields.email}\nSubject: ${fields.subject || '(not provided)'}\n\n${fields.message}`,
     });
     if (error || !data?.id) {
+      console.error('Resend rejected contact email:', {
+        name: error?.name,
+        statusCode: error?.statusCode,
+      });
       return res.status(502).json({ detail: 'Could not send your message. Please try again later.' });
     }
     return res.status(200).json({ message: 'Thanks for reaching out. Your message has been sent.' });
