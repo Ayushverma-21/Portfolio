@@ -4,7 +4,7 @@
 
 Build and verify a developer portfolio for recruiters hiring entry-level Java Backend and Java Full Stack Developers. Work in this workspace, complete phases in order, and briefly report progress after each phase.
 
-**Current status:** Phase 5 documentation and handoff are complete; see README.md. Phase 4 API integration implemented and verified through the live Vite proxy. Frontend API checks and 6 backend tests passed, including file-based H2 restart persistence; backend packaged successfully. Frontend dependencies have been restored offline from cached lockfile packages; npm ls and npm test pass. Production build still fails because the environment denies esbuild process creation (spawn EPERM). Browser interaction/layout checks, Java 21 runtime, and PostgreSQL testing remain unverified; see VERIFICATION.md. Missing content and backend brief remain pending.
+**Current status:** Phase 5 documentation and handoff are complete; see README.md. Phase 4 API integration implemented and verified through the live Vite proxy. Frontend API checks and 6 backend tests passed, including file-based H2 restart persistence; backend packaged successfully. Frontend dependencies are installed; npm ls and npm test pass. The production build now succeeds, and GSAP page transitions and scroll reveals passed headless-Chrome checks at 320–1920 px. Java 21 runtime, PostgreSQL testing, and non-animation browser states remain unverified; see VERIFICATION.md. Missing backend brief and link/asset configuration remain pending.
 
 **Completion meaning:** Checked implementation items mean code is present; browser verification is tracked separately in Phase 4. Phase 5 is complete as documentation only. The overall portfolio is not yet fully verified. See [remaining-tasks.md](remaining-tasks.md) for open items, reasons, and completion criteria.
 
@@ -62,13 +62,12 @@ Build and verify a developer portfolio for recruiters hiring entry-level Java Ba
 ### Selected work
 
 - [x] Give TrackMyFin the largest preview.
-- [ ] Arrange the other three projects in a staggered desktop gallery once their content is supplied.
+- [x] Arrange TrackMyFin, TechMart, JournalApp, and Student API in the staggered desktop gallery; stack projects in reading order on mobile.
 - [x] Stack projects in reading order on mobile.
 - [x] Include TrackMyFin: personal finance tracker using Spring Boot, React, TypeScript, MySQL, and JWT.
 - [x] Highlight TrackMyFin’s income and expense tracking, monthly budgets, and category charts.
-- [x] Include the confirmed JournalApp facts: a journal app using Spring Boot and MongoDB.
-- [ ] Obtain the remainder of the JournalApp description.
-- [ ] Obtain names, descriptions, stacks, assets, and configured links for the other two projects.
+- [x] Include JournalApp: a Spring Boot journal app using MongoDB, Redis, Kafka, Docker, and a local Kubernetes deployment.
+- [x] Add TechMart and Student API entries with stacks, features, and local/fallback previews; configure their live/source links when available.
 - [x] Use supplied screenshots where available; do not present invented previews as real application screenshots.
 
 ### Achievements and contact
@@ -91,14 +90,14 @@ Build and verify a developer portfolio for recruiters hiring entry-level Java Ba
 - [x] Keep database credentials and runtime data out of version control.
 - [ ] Confirm backend functionality specified in the missing portion before adding features beyond the received brief.
 
-Implementation scope: read-only project catalog for the two confirmed projects; this is an explicit working assumption while the missing backend brief is pending. API contract and setup are in `backend/README.md`. No contact submission or admin functionality has been added.
+Implementation scope: read-only project catalog. The frontend renders four entries from `profile.js`; the backend seed contains only the two originally confirmed projects. Adding the remaining two to the API is tracked as open work. API contract and setup are in `backend/README.md`. No contact submission or admin functionality has been added.
 
 ## Phase 4 — Integrate and verify (proposed)
 
 - [x] Integrate required frontend interactions with the real backend through `/api`.
 - [x] Implement loading, success, validation, and failure states for API-backed interactions.
 - [x] Restore frontend dependencies; npm ls and npm test pass. Recovery used cached packages with install scripts skipped.
-- [ ] Run the production frontend build successfully. Blocked by spawn EPERM when Vite starts required child processes.
+- [x] Run the production frontend build successfully. Vite 6.4.6 produces `dist/`.
 - [x] Run appropriate backend tests and package the application. Maven verify passed: 6 tests, including file-based H2 application restart; Java 24 runtime, Java 21 compiler target.
 - [x] Document the Java runtime limitation: tests ran on Java 24 targeting Java 21.
 - [ ] Verify the application on a Java 21 runtime; no Java 21 JDK was available in the inspected environment.
@@ -106,13 +105,13 @@ Implementation scope: read-only project catalog for the two confirmed projects; 
 - [x] Verify database-backed behavior and persistence across restarts where applicable.
 - [x] Document the PostgreSQL limitation: no instance or credentials were available.
 - [ ] Verify the PostgreSQL profile against a test instance, including restart persistence.
-- [ ] Check desktop and mobile layouts, reading order, overflow, and portrait fallback.
-- [ ] Check navigation, keyboard focus, mobile menu behavior, accessible labels, and contrast.
+- [ ] Check desktop and mobile layouts, reading order, overflow, and portrait fallback. Animation/overflow checks passed at 320–1920 px; portrait and non-animation states remain.
+- [x] Check navigation, keyboard focus, mobile menu behavior, accessible labels, and contrast. Headless-Chrome checks passed for navigation, Back/Forward, drawer focus/Escape/scroll lock, reduced motion, and active states.
 - [ ] Check all configured project, résumé, GitHub, LinkedIn, and contact links.
 - [ ] Verify that missing optional assets and URLs do not produce broken images or dead actions.
-- [ ] Fix observed failures and rerun the relevant checks.
+- [x] Fix observed animation failures and rerun the relevant checks. `revertOnUpdate` fixed the stuck delayed project-card reveal; the final animation regression passed 26/26. Backend/runtime and non-animation browser checks remain separate.
 
-Phase 4 evidence: [VERIFICATION.md](VERIFICATION.md). Actual Java 21 and PostgreSQL execution are separate unchecked tasks from documenting limitations. API states are implemented and fetch/validation logic is tested; browser transitions remain unverified. Reasons and completion criteria: [remaining-tasks.md](remaining-tasks.md).
+Phase 4 evidence: [VERIFICATION.md](VERIFICATION.md). Actual Java 21 and PostgreSQL execution are separate unchecked tasks from documenting limitations. API states are implemented and fetch/validation logic is tested; animation-focused browser checks passed, and non-animation browser states remain open. Reasons and completion criteria: [remaining-tasks.md](remaining-tasks.md).
 
 ## Phase 5 — Documentation and handoff (proposed)
 

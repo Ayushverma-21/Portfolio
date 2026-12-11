@@ -1,8 +1,8 @@
 # Ayush Verma — developer portfolio
 
-A React portfolio for Java backend and full-stack roles, with a Spring Boot read-only project catalog. It includes the two confirmed projects, education, training, skills, and configurable contact links and assets.
+A React portfolio for Java backend and full-stack roles, with a Spring Boot project catalog. It includes four projects, education, training, skills, and configurable contact links and assets.
 
-**Handoff status:** frontend and backend implementation and API integration are in place. Six backend tests, frontend API checks, and live proxy checks passed. The frontend dependencies have been restored, but the production build is blocked in this environment by `spawn EPERM`. Browser checks, Java 21 runtime verification, and PostgreSQL verification remain pending. This is a local development handoff, not a verified production release.
+**Handoff status:** frontend and backend implementation and API integration are in place. Six backend tests, frontend API checks, and live proxy checks passed. The production frontend build now succeeds, and GSAP page transitions and scroll reveals passed headless-Chrome checks at 320–1920 px. Java 21 runtime verification, PostgreSQL verification, and non-animation browser states remain pending. This is a local development handoff, not a verified production release.
 
 ## Prerequisites
 
@@ -65,7 +65,7 @@ npm run build
 npm run preview
 ```
 
-The frontend build writes `frontend/dist/`; preview normally uses port 4173 (check its printed URL). A successful production build has **not** been produced in this session. `npm run build` currently fails when Vite starts esbuild because child-process execution is denied. Dependency restoration and API tests succeeded; this does not establish that the production bundle works.
+The frontend build writes `frontend/dist/`; preview normally uses port 4173 (check its printed URL). `npm run build` succeeds with Vite 6.4.6 (83 modules; 457.08 kB JavaScript, 51.52 kB CSS). Production hosting still needs the same-origin `/api` reverse proxy described below.
 
 The API proxy is configured only for Vite development. Production hosting and production preview need an explicit same-origin `/api` reverse proxy to the backend. Serving `dist/` alone will not make the gallery API work. No deployment is configured or performed.
 
@@ -146,8 +146,9 @@ IDs must match `[a-z0-9-]{1,64}`; invalid IDs return 400. Write requests are uns
 ## Outstanding requirements
 
 - The remainder of the original brief, including intended backend functionality. The read-only catalog is a documented implementation assumption; no contact submission, authentication, or admin functionality is implied.
-- JournalApp's remaining description and the two other projects' names, descriptions, technologies, assets, and links.
+- Configured project destinations and external links; the four frontend project entries exist, but live/source URLs remain empty.
+- Backend seed sync if `/api/projects` should serve all four projects; it currently seeds only TrackMyFin and JournalApp.
 - Portrait, screen recording, résumé, social URLs, contact details, and any additional verified achievements.
-- Successful frontend production build, browser layout and accessibility checks, configured asset/link checks, Java 21 runtime verification, and PostgreSQL verification.
+- Java 21 runtime verification, PostgreSQL verification, and non-animation browser states (API loading/error/retry, image fallback). The frontend production build and animation-focused browser checks now pass; see [VERIFICATION.md](VERIFICATION.md).
 
 [task.md](task.md) tracks completed implementation separately from outstanding requirements and verification. Phase 5 documentation is complete; unresolved Phase 4 checks remain open.

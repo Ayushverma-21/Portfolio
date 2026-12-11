@@ -12,8 +12,8 @@
 
 ## Blocked or not verified
 
-- `npm run build` fails because the environment disallows esbuild child-process creation (`spawn EPERM`). A diagnostic build using Vite's native config loader also fails on child-process creation in Vite's Windows path resolver. No successful production bundle is claimed.
-- Interactive browser tooling is unavailable in this session. Desktop/mobile rendering, overflow, keyboard focus, menu transitions, retry transitions, and portrait/screenshot fallback still need browser verification. Source review and syntax checks are not a substitute for these checks.
+- ~~`npm run build` fails because the environment disallows esbuild child-process creation (`spawn EPERM`).~~ Resolved 2026-12-10: `npm run build` succeeds and produces `dist/`. See the GSAP verification section below.
+- ~~Interactive browser tooling is unavailable in this session.~~ Resolved 2026-12-10 for animation and route-transition behavior: headless Chrome through the DevTools Protocol checked desktop/mobile rendering, overflow, keyboard focus, menu transitions, reduced motion, and hover cleanup. Non-animation API loading/error/retry states and image fallback remain to be checked.
 - Only Java 24 is installed in the inspected JDK locations. Java 21 bytecode targeting passed; execution under a Java 21 runtime has not been verified.
 - No PostgreSQL instance or credentials were available. The environment-based profile is configured but not runtime-tested.
 - No portrait, screenshots, résumé, social links, project URLs, or contact address are configured. Empty/unsafe URL logic passed; actual asset loads, broken-image fallback, and external destinations must be checked after content is supplied.
@@ -37,7 +37,7 @@ The test-owned backend was stopped after verification; the pre-existing Vite ser
 
 Dependencies are restored. Cached package archives were copied from the user npm cache into the workspace cache. `npm install --offline --cache .npm-cache --ignore-scripts --no-audit --no-fund` succeeded, with cleanup warnings for locked old native binaries. Install scripts were skipped because child-process execution is restricted. `npm ls --depth=0` reports all four direct dependencies present, and `npm test` passes.
 
-The production build was retried and still fails at esbuild process creation with `spawn EPERM`. No production bundle has been produced. Earlier reinstall attempts failed with file-lock and registry-access errors; the resulting incomplete dependency state has been repaired. The environment also denied stopping the workspace esbuild process; it was left running.
+The production build previously failed at esbuild process creation with `spawn EPERM`. That restriction no longer blocks the build: `npm run build` now succeeds with Vite 6.4.6 and produces `dist/` (see the GSAP verification section). Earlier reinstall attempts had failed with file-lock and registry-access errors; the dependency state was repaired.
 # Navbar scroll behavior verification
 
 Automated navigation checks cover compact and desktop activation offsets, boundary
@@ -49,17 +49,54 @@ The durations use Tailwind's `duration-[1500ms]` and `duration-[1000ms]` utiliti
 The hero copy stays hidden
 until the fixed copy finishes fading out. Both share the same navigation markup.
 
-Browser verification remains pending: Chrome launch is blocked by Windows access
-denied. Check desktop and mobile at halfway through the reveal, reverse direction
-halfway, and navigate About / Work / Contact while watching the underline. Check
-Tab, Shift+Tab, Escape, the mobile drawer, and reduced-motion mode. Hidden copies
-use inert; reduced motion removes the transition without introducing a wait.
+Browser verification completed 2026-12-10 for the navbar and scroll behavior in headless Chrome: the entrance runs for 1500 ms, does not replay when returning to Home, active states update, and the mobile drawer handles focus, Escape, and scroll lock. Reduced-motion mode removes the wait. The GSAP section below records the full pass.
 
-The production build was attempted but esbuild startup fails with spawn EPERM.
+The earlier `spawn EPERM` build failure is resolved; the current production build succeeds.
 
 Follow-up diagnosis: HTTP requests confirmed localhost:5173 serves the updated
 Hero module and both duration utilities. The original hero navbar can remain
 above the viewport after Home becomes active. Its entrance is now gated by the
 reserved slot entering the viewport, so it cannot finish offscreen. Regression
 checks for offscreen, boundary, and visible slot positions pass, along with the
-existing navigation/API suite and JSX parsing. Visual confirmation remains pending.
+existing navigation/API suite and JSX parsing. Visual confirmation of this
+specific boundary behavior is included in the GSAP verification section below.
+
+# GSAP animation and page-transition verification — 2026-12-10
+
+Environment: Windows, Node 22.14, Vite 6.4.6, GSAP 3.15.1, `@gsap/react` 2.1.2, React 19, and installed Chrome driven headlessly through the DevTools Protocol against the running Vite server on port 5173. The Spring Boot backend was not started, so `/api/resume` returned 500; those resource responses are excluded from the animation checks, and no page exception occurred in any scenario.
+
+## Passed
+
+- `npm test` passes the API and section-navigation checks.
+- `npm run build` succeeds: 83 modules transformed; JavaScript 457.08 kB (153.65 kB gzip), CSS 51.52 kB (9.86 kB gzip); `dist/` produced.
+- Page transition wall-clock time: desktop (1440×900) 1182 ms, tablet (900×1000) 901 ms, mobile (375×812) 701 ms. Desktop and mobile are inside the requested 1–1.5 s and 0.5–0.8 s ranges.
+- During navigation the curtain is fully opaque and covers the viewport; after completion the overlay is `visibility: hidden`, `pointer-events: none`, and `opacity: 0`.
+- `/` → `/projects`, `/projects` → `/`, browser Back, browser Forward, direct `/projects` load, direct `/#contact` load, and project-page → `/#contact` all land on the correct route with the overlay inert and the active navbar item updated.
+- Rapid repeated navigation clicks settle on a single route and leave the overlay inert.
+- Reduced-motion mode navigates immediately without a covering overlay and never blocks interaction.
+- Projects heading reveals before the cards; cards then stagger. Below-fold cards reveal when scrolled into view.
+- Homepage reveals verified for the About heading and paragraph, all 21 skill chips, both education articles, project cards, contact panels, and footer.
+- Navbar entrance measured at 1500 ms and does not replay when returning to Home.
+- Hover checks: project image scales to 1.025 and restores; skill chips and social links translate/scale and restore. Mobile viewports do not bind hover transforms and keep native scrolling.
+- Widths 320, 375, 390, 425, 768, 1024, 1280, 1440, and 1920 px show no horizontal overflow on either route.
+- Mobile drawer opens with focus inside the dialog and body scroll locked; Escape closes it, restores focus to the Menu button, and clears the scroll lock.
+- No runtime exceptions across ten navigation scenarios (initial load, both transition directions, repeated reveal, Back, Forward, two hash transitions, reduced motion, and two direct loads).
+
+## Remaining limitations
+
+- Verification used DOM state and computed styles, not human visual review of every width.
+- `/api/resume` 500 responses were expected because Spring Boot was not running; they are unrelated to the animation layer.
+- `vite preview`, production hosting, and physical touch devices were not exercised in this pass.
+
+## Regression re-run after the reveal-cleanup fix — 2026-12-10
+
+The dependency-driven GSAP hooks now use `revertOnUpdate: true`. A dependency change reverts the previous context, including its nested `matchMedia`, before the new tween starts. This fixes the delayed project-card reveal that could remain stuck after repeated `page-transition-reveal` events.
+
+The final headless-Chrome pass completed 26/26 checks:
+
+- Home → Projects, three repeated `page-transition-reveal` dispatches, and below-fold card reveal on scroll.
+- Browser Back and Forward, plus direct `/projects` and `/#contact` loads.
+- Reduced-motion navigation and immediately visible content.
+- Mobile: all 21 skill chips revealed after scrolling, no horizontal overflow, drawer focus/Escape/scroll-lock behavior, and route navigation.
+- No JavaScript exceptions in any scenario. Expected `/api/resume` 500 resource responses are excluded because Spring Boot was not running.
+- `npm test` and `npm run build` pass again (83 modules; unchanged bundle sizes).

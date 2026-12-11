@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { profile, projects as catalog, safeUrl } from './profile.js';
-import { RESUME_ENDPOINT } from './resumeApi.js';
+import { profile, projects as catalog } from './profile.js';
+import { RESUME_URL } from './resumeApi.js';
 import Hero from './components/Hero.jsx';
 import AboutSection from './components/AboutSection.jsx';
 import SelectedWorkSection from './components/SelectedWorkSection.jsx';
@@ -17,20 +16,7 @@ import { useGsapMicroInteractions } from './animations/useGsapMicroInteractions.
 export default function App() {
   useGsapMicroInteractions();
   const projects = catalog;
-  const [resumeUrl, setResumeUrl] = useState('');
-  useEffect(() => {
-    const controller = new AbortController();
-    const url = safeUrl(profile.resume) || RESUME_ENDPOINT;
-    const check = () => fetch(url, { method: 'HEAD', signal: controller.signal })
-      .then(response => {
-        if (!controller.signal.aborted && response.ok && response.headers.get('content-type')?.includes('application/pdf')) setResumeUrl(url);
-      }).catch(() => {});
-    check();
-    window.addEventListener('resume-updated', check);
-    return () => { controller.abort(); window.removeEventListener('resume-updated', check); };
-  }, []);
-
-  const navProfile = { ...profile, resume: resumeUrl };
+  const navProfile = { ...profile, resume: RESUME_URL };
 
   return (
     <BrowserRouter>

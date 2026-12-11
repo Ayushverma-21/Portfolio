@@ -3,6 +3,7 @@ import { readJson } from './apiClient.js';
 export const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 export const RESUME_UPLOAD_KEY_HEADER = 'X-Resume-Upload-Key';
 export const RESUME_ENDPOINT = '/api/resume';
+export const RESUME_URL = '/resume.pdf';
 export const RESUME_DOWNLOAD_NAME = 'Ayush-Verma-Resume.pdf';
 
 export function validateResumeFile(file) {
