@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from './registerGsap.js';
+import { cappedStagger } from './animationPresets.js';
 
 /**
  * Mount/unmount lifecycle + GSAP enter/exit timeline for the navigation menu.
@@ -49,10 +50,10 @@ export function useNavigationMenuAnimation({ open, restoreFocusRef, onExited }) 
         onComplete: () => gsap.set(animated, { clearProps: 'opacity,visibility,transform' }),
       });
       timeline
-        .fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 0)
-        .fromTo(panel, { opacity: 0, y: 18, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.55 }, 0)
-        .fromTo(reveals, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.06 }, 0.08)
-        .fromTo(links, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 }, 0.12);
+        .fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'power2.out' }, 0)
+        .fromTo(panel, { opacity: 0, y: 18, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.15 }, 0)
+        .fromTo(reveals, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.15, stagger: cappedStagger(reveals.length) }, 0)
+        .fromTo(links, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.15, stagger: cappedStagger(links.length) }, 0);
       timelineRef.current = timeline;
     } else {
       const timeline = gsap.timeline({
@@ -63,10 +64,10 @@ export function useNavigationMenuAnimation({ open, restoreFocusRef, onExited }) 
         },
       });
       timeline
-        .to(reveals, { opacity: 0, y: 6, duration: 0.2, stagger: 0.015 }, 0)
-        .to(links, { opacity: 0, y: 8, duration: 0.25, stagger: 0.02 }, 0)
-        .to(panel, { opacity: 0, y: 10, scale: 0.985, duration: 0.38 }, 0.08)
-        .to(backdrop, { opacity: 0, duration: 0.35 }, 0.1);
+        .to(reveals, { opacity: 0, y: 6, duration: 0.12, stagger: cappedStagger(reveals.length) }, 0)
+        .to(links, { opacity: 0, y: 8, duration: 0.12, stagger: cappedStagger(links.length) }, 0)
+        .to(panel, { opacity: 0, y: 10, scale: 0.985, duration: 0.12 }, 0)
+        .to(backdrop, { opacity: 0, duration: 0.12 }, 0);
       timelineRef.current = timeline;
     }
 

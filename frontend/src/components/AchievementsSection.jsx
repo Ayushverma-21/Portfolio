@@ -1,4 +1,4 @@
-import { Reveal } from './Reveal.jsx';
+﻿import { Reveal } from './Reveal.jsx';
 import { CodeIcon, GraduationCapIcon, TrophyIcon } from './Icons.jsx';
 
 export default function AchievementsSection() {
@@ -18,7 +18,7 @@ export default function AchievementsSection() {
     {
       figure: '8.32',
       label: 'B.Tech CGPA',
-      detail: 'Computer Science & Engineering, Axis Institute (2022–2026).',
+      detail: 'Computer Science & Engineering, Axis Institute (2022â€“2026).',
       icon: GraduationCapIcon,
     },
   ];
@@ -48,13 +48,13 @@ export default function AchievementsSection() {
           {milestones.map((item, idx) => {
             const MilestoneIcon = item.icon;
             return (
-              <Reveal key={item.label} delay={idx * 80}>
-                <div className="group flex h-full flex-col justify-between border border-white/10 bg-charcoal-soft p-7 transition duration-300 hover:-translate-y-1 hover:border-burnt-bright/60 hover:bg-white/[0.03]">
+              <Reveal key={item.label} delay={Math.min(idx * 20, 100)}>
+                <div className="group flex h-full flex-col justify-between border border-white/10 bg-charcoal-soft p-7 transition duration-150 hover:-translate-y-1 hover:border-burnt-bright/60 hover:bg-white/[0.03]">
                   <div className="flex items-start justify-between gap-4">
                     <p className="font-display text-[clamp(3rem,6vw,5.25rem)] leading-[0.95] font-bold tracking-[-0.04em] text-white">
                       {item.figure}
                     </p>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/15 bg-white/[0.04] text-burnt-soft transition duration-300 group-hover:border-burnt-bright/60 group-hover:bg-burnt-bright/10 group-hover:text-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/15 bg-white/[0.04] text-burnt-soft transition duration-150 group-hover:border-burnt-bright/60 group-hover:bg-burnt-bright/10 group-hover:text-white">
                       <MilestoneIcon size={20} />
                     </span>
                   </div>

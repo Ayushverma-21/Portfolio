@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { safeUrl } from '../profile.js';
 import { certificateThumbnail, certificateUrl } from '../certificateUtils.js';
 import CertificateThumbnail from './CertificateThumbnail.jsx';
 import CredentialActions from './CredentialActions.jsx';
-import { TrophyIcon } from './Icons.jsx';
+import { FileCheckIcon, TrophyIcon } from './Icons.jsx';
 import SkillBadge from './SkillBadge.jsx';
 
 function CertificationMeta({ label, value }) {
@@ -22,6 +22,19 @@ export default function CertificationCard({ certification = {}, onViewCertificat
   const organizationLogo = safeUrl(certification.organizationLogo);
   const hasLogo = Boolean(organizationLogo && !logoFailed);
   const organization = certification.organization || certification.issuingOrganization || '';
+  const supportingOrganization = certification.supportingOrganization || '';
+  const credentialType = certification.credentialType || '';
+  const certificateNumber = certification.certificateNumber || '';
+  const credentialId = certification.credentialId || '';
+  const programDates =
+    certification.dateRange ||
+    [certification.startDate, certification.endDate].filter(Boolean).join(' â€“ ') ||
+    certification.issueDate ||
+    '';
+  const datesLabel =
+    certification.dateRange || certification.startDate || certification.endDate ? 'Dates' : 'Issue date';
+  const identifierLabel = certificateNumber ? 'Certificate number' : 'Credential ID';
+  const identifierValue = certificateNumber || credentialId;
   const titleId = `certification-${certification.id || 'credential'}-title`;
 
   useEffect(() => {
@@ -33,11 +46,11 @@ export default function CertificationCard({ certification = {}, onViewCertificat
       data-certificate-card
       data-certification-card
       aria-labelledby={titleId}
-      className="flex h-full min-w-0 flex-col rounded-sm border border-hairline bg-paper p-5 shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-burnt/40 hover:shadow-md sm:p-6"
+      className="flex h-full min-w-0 flex-col rounded-sm border border-hairline bg-paper p-5 shadow-sm transition-[border-color,box-shadow] duration-150 hover:border-burnt/40 hover:shadow-md sm:p-6"
     >
       <CertificateThumbnail
         src={certificateThumbnail(certification)}
-        pdf={certificateUrl(certification.certificatePdf)}
+        pdfSrc={certificateUrl(certification.certificatePdf)}
         title={certification.title || 'Certification'}
       />
 
@@ -65,13 +78,26 @@ export default function CertificationCard({ certification = {}, onViewCertificat
             {certification.title}
           </h3>
           {organization && <p className="mt-1 break-words text-sm leading-relaxed font-medium text-ink">{organization}</p>}
+          {supportingOrganization && (
+            <p className="mt-1 break-words text-xs leading-relaxed text-ink-muted">{supportingOrganization}</p>
+          )}
+          {credentialType && (
+            <p className="mt-3">
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-sm border border-hairline bg-paper-alt px-3 py-1.5">
+                <FileCheckIcon size={14} className="shrink-0 text-burnt-deep" />
+                <span className="min-w-0 break-words text-xs leading-snug font-semibold text-ink-muted">
+                  {credentialType}
+                </span>
+              </span>
+            </p>
+          )}
         </div>
       </div>
 
-      {(certification.issueDate || certification.credentialId) && (
+      {(programDates || identifierValue) && (
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-          <CertificationMeta label="Issue date" value={certification.issueDate} />
-          <CertificationMeta label="Credential ID" value={certification.credentialId} />
+          <CertificationMeta label={datesLabel} value={programDates} />
+          <CertificationMeta label={identifierLabel} value={identifierValue} />
         </dl>
       )}
 

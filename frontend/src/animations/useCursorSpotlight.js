@@ -3,8 +3,8 @@ import { gsap, MOTION_OK_QUERY } from './registerGsap.js';
 
 const SPOTLIGHT_QUERY = `${MOTION_OK_QUERY} and (hover: hover) and (pointer: fine)`;
 const SPOTLIGHT_EASE = 'power3.out';
-const SPOTLIGHT_DURATION = 0.35;
-const FADE_DURATION = 0.25;
+const SPOTLIGHT_DURATION = 0.14;
+const FADE_DURATION = 0.14;
 // Peak reveal kept translucent so hovered letters stay subtle, never solid.
 const SPOTLIGHT_OPACITY = 0.6;
 

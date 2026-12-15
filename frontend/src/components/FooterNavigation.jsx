@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+﻿import { useLocation } from 'react-router-dom';
 import { SITE_NAV_ITEMS } from '../siteNavigation.js';
 import { usePageTransition } from '../usePageTransition.js';
 
@@ -98,12 +98,12 @@ export default function FooterNavigation() {
               <a
                 href={href}
                 data-footer-link
-                className="group relative flex min-h-10 w-full min-w-0 items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors duration-300 hover:text-ink focus-visible:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
+                className="group relative flex min-h-10 w-full min-w-0 items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
                 onClick={(event) =>
                   handleFooterNavigate(event, href, { isProjectsPage, transitionTo })
                 }
               >
-                <span aria-hidden="true" data-footer-chevron className="inline-flex text-ink-subtle transition-colors duration-300 group-hover:text-burnt">
+                <span aria-hidden="true" data-footer-chevron className="inline-flex text-ink-subtle transition-colors duration-150 group-hover:text-burnt">
                   <ChevronRightIcon />
                 </span>
                 <span className="min-w-0 break-words">{item.label}</span>

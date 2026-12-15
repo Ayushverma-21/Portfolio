@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import { safeUrl } from '../profile.js';
 import { useGsapCardReveal } from '../animations/useGsapCardReveal.js';
 import { useGsapImageHover } from '../animations/useGsapImageHover.js';
@@ -10,7 +10,7 @@ import {
 } from './Icons.jsx';
 
 const PROJECT_LINK_CLASS = 'group/link inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] uppercase text-ink underline-offset-4 transition hover:text-burnt hover:underline';
-const PROJECT_LINK_ARROW_CLASS = 'transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5';
+const PROJECT_LINK_ARROW_CLASS = 'transition-transform duration-150 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5';
 
 const GALLERY_LAYOUT = [
   'md:col-span-7',
@@ -68,7 +68,7 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
                 {project.title}
               </p>
               <p className="mt-2 text-xs tracking-[0.08em] uppercase opacity-75">
-                {project.stack.slice(0, 3).join(' · ')}
+                {project.stack.slice(0, 3).join(' Â· ')}
               </p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
         <div className="mt-5">
           <h4 className="text-sm font-semibold text-ink">My contributions</h4>
           <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink-muted">
-            {project.contributions.map(item => <li key={item} className="flex gap-2"><span aria-hidden="true">•</span><span>{item}</span></li>)}
+            {project.contributions.map(item => <li key={item} className="flex gap-2"><span aria-hidden="true">â€¢</span><span>{item}</span></li>)}
           </ul>
         </div>
       )}
@@ -136,7 +136,7 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
   const wrapperClass = `scroll-mt-10 ${resolvedLayoutClass}`;
 
   return reveal ? (
-    <Reveal delay={index * 70} className={wrapperClass}>{card}</Reveal>
+    <Reveal delay={Math.min(index * 20, 100)} className={wrapperClass}>{card}</Reveal>
   ) : (
     <div className={wrapperClass}>{card}</div>
   );
@@ -170,14 +170,14 @@ export default function SelectedWorkSection({ projects, status, retry }) {
           {status === 'loading' && (
             <p className="inline-flex items-center gap-2">
               <LoaderIcon size={14} className="animate-spin" />
-              Loading projects…
+              Loading projectsâ€¦
             </p>
           )}
           {status === 'error' && (
             <div className="flex flex-wrap items-center gap-4">
               <p className="inline-flex items-center gap-2">
                 <AlertCircleIcon size={15} className="text-burnt" />
-                Projects couldn’t be loaded. Please try again.
+                Projects couldnâ€™t be loaded. Please try again.
               </p>
               <button
                 type="button"

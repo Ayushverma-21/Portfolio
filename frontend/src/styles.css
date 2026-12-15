@@ -129,7 +129,7 @@
    the copy extends toward — never over — the centred portrait. */
 .hero-original-description { max-width: min(460px, 31vw); margin-top: 20px; font-size: 16px; line-height: 1.65; }
 .hero-original-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
-.hero-original-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 20px; background: white; color: #a83312; border-radius: 100px; font-size: 14px; font-weight: 650; transition: background 180ms; }
+.hero-original-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 20px; background: white; color: #a83312; border-radius: 100px; font-size: 14px; font-weight: 650; transition: background 140ms; }
 .hero-original-button:hover { background: #f1e6e0; }
 .hero-original-social { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
 .hero-original-social:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -266,7 +266,7 @@
   border-radius: 999px;
   background: white;
   pointer-events: none;
-  transition: transform 200ms ease-out, width 200ms ease-out;
+  transition: transform 140ms ease-out, width 140ms ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-navbar *, #hero-menu-drawer, #hero-menu-drawer * { transition: none !important; }
@@ -308,7 +308,9 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* No CSS smooth scrolling: it fights GSAP ScrollTo tweens tick-by-tick.
+       Navbar scrolling is capped at 300ms via scrollToTarget instead. */
+    scroll-behavior: auto;
     overflow-x: clip;
     max-width: 100%;
     background-color: var(--color-paper);
@@ -354,16 +356,16 @@
 }
 
 .animate-hero-rise {
-  animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-rise 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-media-reveal {
-  animation: media-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: media-reveal 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .reveal-section {
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

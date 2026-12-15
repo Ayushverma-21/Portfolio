@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, MOTION_OK_QUERY } from '../animations/registerGsap.js';
 import { safeUrl } from '../profile.js';
@@ -131,7 +131,7 @@ export default function ResumePreviewModal({
   // dialog at opacity 0 / visibility hidden silently fails in Chrome.
   useEffect(() => {
     if (!rendered || closing) return undefined;
-    const delay = window.matchMedia(REDUCED_MOTION_QUERY).matches ? 0 : 550;
+    const delay = window.matchMedia(REDUCED_MOTION_QUERY).matches ? 0 : 150;
     const timer = window.setTimeout(() => closeButtonRef.current?.focus({ preventScroll: true }), delay);
     return () => window.clearTimeout(timer);
   }, [rendered, closing]);
@@ -222,8 +222,8 @@ export default function ResumePreviewModal({
       motionMedia.add(MOTION_OK_QUERY, () => {
         const timeline = gsap.timeline({ onComplete: finishClose });
         timeline
-          .to(dialog, { autoAlpha: 0, y: 16, scale: 0.98, duration: 0.25, ease: 'power2.in' })
-          .to(overlay, { autoAlpha: 0, duration: 0.25, ease: 'power2.inOut' }, '-=0.15');
+          .to(dialog, { autoAlpha: 0, y: 16, scale: 0.98, duration: 0.12, ease: 'power2.in' }, 0)
+          .to(overlay, { autoAlpha: 0, duration: 0.12, ease: 'power2.inOut' }, 0);
         return () => timeline.kill();
       });
       motionMedia.add(REDUCED_MOTION_QUERY, () => { finishClose(); });
@@ -234,8 +234,8 @@ export default function ResumePreviewModal({
 
         const timeline = gsap.timeline();
         timeline
-          .to(overlay, { autoAlpha: 1, duration: 0.25, ease: 'power2.out' })
-          .to(dialog, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: 'power3.out' }, '-=0.12');
+          .to(overlay, { autoAlpha: 1, duration: 0.15, ease: 'power2.out' }, 0)
+          .to(dialog, { autoAlpha: 1, y: 0, scale: 1, duration: 0.15, ease: 'power3.out' }, 0);
 
         focusCloseButton();
         return () => timeline.kill();
@@ -294,17 +294,17 @@ export default function ResumePreviewModal({
       >
         <header className="flex shrink-0 items-start justify-between gap-4 border-b border-hairline px-4 py-4 sm:px-6">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-burnt-deep">Résumé</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-burnt-deep">RÃ©sumÃ©</p>
             <h2 id="resume-preview-title" className="mt-1 font-display text-xl leading-snug font-semibold tracking-[-0.02em] sm:text-2xl">
-              Résumé Preview
+              RÃ©sumÃ© Preview
             </h2>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={requestClose}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-paper-alt text-ink transition duration-300 hover:border-burnt hover:bg-burnt hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt"
-            aria-label="Close résumé preview"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-paper-alt text-ink transition duration-150 hover:border-burnt hover:bg-burnt hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt"
+            aria-label="Close rÃ©sumÃ© preview"
             data-resume-action
           >
             <CloseIcon size={18} />
@@ -320,11 +320,11 @@ export default function ResumePreviewModal({
                     <img
                       key={src}
                       src={src}
-                      alt={`Résumé page ${index + 1}`}
+                      alt={`RÃ©sumÃ© page ${index + 1}`}
                       draggable="false"
                       onLoad={() => { if (index === 0) setLoadedSrc(src); }}
                       onError={() => setImageFailed(true)}
-                      className="block h-auto max-w-none border border-hairline bg-white shadow-sm transition-[width] duration-200"
+                      className="block h-auto max-w-none border border-hairline bg-white shadow-sm transition-[width] duration-150"
                       style={{ width: `${zoom * 100}%` }}
                     />
                   ))}
@@ -333,7 +333,7 @@ export default function ResumePreviewModal({
               {showLoading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-paper-alt/90 p-6 text-center text-ink-muted">
                   <LoaderIcon size={32} className="animate-spin text-burnt motion-reduce:animate-none" />
-                  <p className="text-sm" role="status">Loading résumé…</p>
+                  <p className="text-sm" role="status">Loading rÃ©sumÃ©â€¦</p>
                 </div>
               )}
             </>
@@ -341,7 +341,7 @@ export default function ResumePreviewModal({
             <div className="flex h-full min-h-[45dvh] flex-col items-center justify-center gap-3 p-6 text-center text-ink-muted">
               <FileTextIcon size={32} />
               <p className="max-w-sm text-sm" role="alert">
-                The résumé preview images could not be loaded. Please try again later.
+                The rÃ©sumÃ© preview images could not be loaded. Please try again later.
               </p>
             </div>
           )}
@@ -349,7 +349,7 @@ export default function ResumePreviewModal({
 
         <footer className="shrink-0 border-t border-hairline bg-paper-alt/50 px-4 py-4 sm:px-6">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex flex-wrap items-center gap-2" aria-label="Résumé preview zoom controls">
+            <div className="flex flex-wrap items-center gap-2" aria-label="RÃ©sumÃ© preview zoom controls">
               <span className="mr-1 text-xs font-medium text-ink-muted">
                 {pages.length} {pages.length === 1 ? 'page' : 'pages'}
               </span>
@@ -358,10 +358,10 @@ export default function ResumePreviewModal({
                 onClick={() => setZoomIndex((index) => Math.max(0, index - 1))}
                 disabled={zoomIndex === 0}
                 className={zoomButtonClass}
-                aria-label="Zoom out résumé preview"
+                aria-label="Zoom out rÃ©sumÃ© preview"
                 data-resume-action
               >
-                <span aria-hidden="true" className="text-base leading-none">−</span>
+                <span aria-hidden="true" className="text-base leading-none">âˆ’</span>
                 Zoom out
               </button>
               <span className="min-w-12 text-center text-xs font-medium text-ink-muted" aria-live="polite">
@@ -372,7 +372,7 @@ export default function ResumePreviewModal({
                 onClick={() => setZoomIndex((index) => Math.min(ZOOM_LEVELS.length - 1, index + 1))}
                 disabled={zoomIndex === ZOOM_LEVELS.length - 1}
                 className={zoomButtonClass}
-                aria-label="Zoom in résumé preview"
+                aria-label="Zoom in rÃ©sumÃ© preview"
                 data-resume-action
               >
                 <PlusIcon size={14} />
@@ -406,11 +406,11 @@ export default function ResumePreviewModal({
                 type="button"
                 onClick={() => onOwnerDownload?.()}
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-burnt bg-burnt px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-[0_10px_24px_rgba(184,51,19,0.3)] transition hover:border-burnt-deep hover:bg-burnt-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt sm:w-auto"
-                aria-label="Download résumé (owner password required)"
+                aria-label="Download rÃ©sumÃ© (owner password required)"
                 data-resume-action
               >
                 <DownloadIcon size={15} />
-                Download Résumé
+                Download RÃ©sumÃ©
               </button>
 
               <button

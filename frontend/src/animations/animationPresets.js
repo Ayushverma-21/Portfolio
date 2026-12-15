@@ -38,36 +38,45 @@ export const NON_TRANSFORM_TRANSITIONS = [
 
 export const MOTION_PRESETS = {
   desktop: {
-    reveal: { y: 24, duration: 0.65, stagger: 0.08, start: 'top 84%' },
-    split: { duration: 0.7, stagger: 0.055 },
-    media: { duration: 0.75, scale: 0.98, y: 8 },
-    card: { duration: 0.5, scale: 0.985 },
-    hover: { scale: 1.025, duration: 0.45 },
-    micro: { scale: 1.025, lift: -1, duration: 0.22 },
-    transition: { cover: 0.48, between: 0.12, reveal: 0.48, scale: 0.94, radius: 24 },
+    reveal: { y: 24, duration: 0.18, stagger: 0.02, start: 'top 92%' },
+    split: { duration: 0.18, stagger: 0.02 },
+    media: { duration: 0.18, scale: 0.98, y: 8 },
+    card: { duration: 0.18, scale: 0.985 },
+    hover: { scale: 1.025, duration: 0.14 },
+    micro: { scale: 1.025, lift: -1, duration: 0.14 },
+    transition: { cover: 0.18, between: 0, reveal: 0.18, scale: 0.94, radius: 24 },
     parallax: true,
   },
   tablet: {
-    reveal: { y: 18, duration: 0.55, stagger: 0.07, start: 'top 86%' },
-    split: { duration: 0.6, stagger: 0.05 },
-    media: { duration: 0.65, scale: 0.985, y: 6 },
-    card: { duration: 0.45, scale: 0.99 },
-    hover: { scale: 1.02, duration: 0.4 },
-    micro: { scale: 1.02, lift: -1, duration: 0.2 },
-    transition: { cover: 0.38, between: 0.08, reveal: 0.38, scale: 0.96, radius: 20 },
+    reveal: { y: 18, duration: 0.18, stagger: 0.02, start: 'top 92%' },
+    split: { duration: 0.18, stagger: 0.02 },
+    media: { duration: 0.18, scale: 0.985, y: 6 },
+    card: { duration: 0.18, scale: 0.99 },
+    hover: { scale: 1.02, duration: 0.13 },
+    micro: { scale: 1.02, lift: -1, duration: 0.13 },
+    transition: { cover: 0.16, between: 0, reveal: 0.16, scale: 0.96, radius: 20 },
     parallax: false,
   },
   mobile: {
-    reveal: { y: 12, duration: 0.42, stagger: 0.05, start: 'top 88%' },
-    split: { duration: 0.5, stagger: 0.04 },
-    media: { duration: 0.5, scale: 0.99, y: 4 },
-    card: { duration: 0.4, scale: 0.995 },
-    hover: { scale: 1.01, duration: 0.3 },
-    micro: { scale: 1.015, lift: 0, duration: 0.18 },
-    transition: { cover: 0.28, between: 0.06, reveal: 0.28, scale: 0.98, radius: 16 },
+    reveal: { y: 12, duration: 0.18, stagger: 0.02, start: 'top 92%' },
+    split: { duration: 0.18, stagger: 0.02 },
+    media: { duration: 0.18, scale: 0.99, y: 4 },
+    card: { duration: 0.18, scale: 0.995 },
+    hover: { scale: 1.01, duration: 0.12 },
+    micro: { scale: 1.015, lift: 0, duration: 0.12 },
+    transition: { cover: 0.15, between: 0, reveal: 0.15, scale: 0.98, radius: 16 },
     parallax: false,
   },
 };
+
+/** Stagger rules: at most 20ms between items and 100ms total across the group. */
+export const MAX_STAGGER_INTERVAL = 0.02;
+export const MAX_STAGGER_TOTAL = 0.1;
+
+export function cappedStagger(count, preferred = MAX_STAGGER_INTERVAL) {
+  if (!count || count <= 1) return 0;
+  return Math.min(preferred, MAX_STAGGER_INTERVAL, MAX_STAGGER_TOTAL / (count - 1));
+}
 
 /** Pick the preset that matches the `conditions` object from gsap.matchMedia. */
 export function motionPresetFor(conditions = {}) {

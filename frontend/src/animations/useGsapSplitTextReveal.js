@@ -1,6 +1,6 @@
 import { useGSAP } from '@gsap/react';
 import { gsap, SplitText } from './registerGsap.js';
-import { BREAKPOINT_QUERIES, motionPresetFor } from './animationPresets.js';
+import { BREAKPOINT_QUERIES, cappedStagger, motionPresetFor } from './animationPresets.js';
 
 /** Split a heading into words and reveal it without changing its rendered text. */
 export function useGsapSplitTextReveal(scopeRef, selector, options = {}) {
@@ -29,7 +29,7 @@ export function useGsapSplitTextReveal(scopeRef, selector, options = {}) {
         autoAlpha: 0,
         yPercent,
         duration: preset.duration,
-        stagger: preset.stagger,
+        stagger: cappedStagger(split.words.length, preset.stagger),
         ease,
         clearProps: 'opacity,visibility,transform',
         onComplete: () => split.revert(),

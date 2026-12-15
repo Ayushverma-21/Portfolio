@@ -25,7 +25,7 @@ export function useNavbarEntrance(activeId) {
       entranceRef.current = navbarRef.current.animate([
         start,
         { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 1500, easing: 'ease-in-out' });
+      ], { duration: 180, easing: 'ease-in-out' });
     }
     // Only leaving Home animates; other section changes only move the underline.
   }, [activeId]);

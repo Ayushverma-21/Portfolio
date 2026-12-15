@@ -1,6 +1,6 @@
 import { useGSAP } from '@gsap/react';
 import { gsap, MOTION_OK_QUERY, ScrollTrigger } from './registerGsap.js';
-import { BREAKPOINT_QUERIES } from './animationPresets.js';
+import { BREAKPOINT_QUERIES, cappedStagger } from './animationPresets.js';
 
 const CARDS_SELECTOR = '[data-skill-category-card]';
 const TECHNOLOGIES_SELECTOR = '[data-skill-technology]';
@@ -8,9 +8,9 @@ const ICONS_SELECTOR = '[data-skill-icon]';
 const HOVER_MOTION_QUERY = `${MOTION_OK_QUERY} and (hover: hover) and (pointer: fine)`;
 
 export const SKILLS_MOTION = {
-  duration: { desktop: 0.65, tablet: 0.55, mobile: 0.45 },
-  stagger: { desktop: 0.1, tablet: 0.075, mobile: 0.05 },
-  hoverDuration: 0.25,
+  duration: { desktop: 0.18, tablet: 0.18, mobile: 0.18 },
+  stagger: { desktop: 0.02, tablet: 0.02, mobile: 0.02 },
+  hoverDuration: 0.14,
   hoverScale: { card: 1.01, icon: 1.08 },
   lift: -2,
 };
@@ -45,7 +45,7 @@ export function useSkillsAnimation(scopeRef) {
         defaults: { ease: 'power2.out' },
         scrollTrigger: {
           trigger: root,
-          start: conditions.isMobile ? 'top 90%' : 'top 82%',
+          start: 'top 92%',
           once: true,
         },
       });
@@ -56,7 +56,7 @@ export function useSkillsAnimation(scopeRef) {
           autoAlpha: 0,
           y: travel,
           duration,
-          stagger,
+          stagger: cappedStagger(cards.length, stagger),
           clearProps: 'opacity,visibility,transform',
         },
         0,
@@ -69,10 +69,10 @@ export function useSkillsAnimation(scopeRef) {
             autoAlpha: 0,
             y: travel * 0.45,
             duration: duration * 0.8,
-            stagger: stagger * 0.45,
+            stagger: cappedStagger(technologies.length, stagger),
             clearProps: 'opacity,visibility,transform',
           },
-          '-=0.3',
+          0,
         );
       }
 

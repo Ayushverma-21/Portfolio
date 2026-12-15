@@ -21,7 +21,7 @@ export function useCertificateAnimation(scopeRef, { dependencies = [] } = {}) {
   useGsapHoverLift(scopeRef, CARD_SELECTOR, {
     scale: 1.01,
     lift: -2,
-    duration: 0.25,
+    duration: 0.14,
   });
 
   useGSAP(() => {
@@ -35,10 +35,10 @@ export function useCertificateAnimation(scopeRef, { dependencies = [] } = {}) {
       if (!targets.length) return undefined;
 
       const onEnter = (event) => {
-        gsap.to(event.currentTarget, { scale: 1.025, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+        gsap.to(event.currentTarget, { scale: 1.025, duration: 0.14, ease: 'power2.out', overwrite: 'auto' });
       };
       const onLeave = (event) => {
-        gsap.to(event.currentTarget, { scale: 1, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+        gsap.to(event.currentTarget, { scale: 1, duration: 0.14, ease: 'power2.out', overwrite: 'auto' });
       };
 
       targets.forEach((target) => {

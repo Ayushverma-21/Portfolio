@@ -6,7 +6,7 @@ import {
   prefersReducedMotion,
   MOTION_OK_QUERY,
 } from './registerGsap.js';
-import { BREAKPOINT_QUERIES, motionPresetFor } from './animationPresets.js';
+import { BREAKPOINT_QUERIES, cappedStagger, motionPresetFor } from './animationPresets.js';
 
 /**
  * Single coordinated scroll reveal + restrained hover choreography for Footer.
@@ -14,11 +14,11 @@ import { BREAKPOINT_QUERIES, motionPresetFor } from './animationPresets.js';
  * breakpoint / unmount and every reveal leaves content visible.
  */
 export const FOOTER_MOTION = {
-  heading: { desktop: 0.95, tablet: 0.85, mobile: 0.75 },
-  content: { desktop: 0.7, tablet: 0.65, mobile: 0.55 },
-  stagger: 0.1,
-  hover: 0.25,
-  start: 'top 82%',
+  heading: { desktop: 0.18, tablet: 0.18, mobile: 0.18 },
+  content: { desktop: 0.18, tablet: 0.18, mobile: 0.18 },
+  stagger: 0.02,
+  hover: 0.14,
+  start: 'top 92%',
 };
 
 function deviceTiming(conditions = {}) {
@@ -43,7 +43,7 @@ export function useFooterAnimation(scopeRef) {
       const conditions = context.conditions || {};
       const preset = motionPresetFor(conditions); // shared breakpoint source
       const { headingDuration, contentDuration } = deviceTiming(conditions);
-      const stagger = conditions.isMobile ? 0.06 : FOOTER_MOTION.stagger;
+      const staggerFor = (count) => cappedStagger(count, FOOTER_MOTION.stagger);
       const travel = conditions.isMobile ? Math.min(preset.reveal.y, 12) : 18;
 
       const q = (selector) => scope.querySelector(selector);
@@ -76,7 +76,7 @@ export function useFooterAnimation(scopeRef) {
         defaults: { ease: 'power3.out' },
         scrollTrigger: {
           trigger: q('[data-footer-columns]') || q('[data-footer-cta]') || scope,
-          start: conditions.isMobile ? 'top 90%' : FOOTER_MOTION.start,
+          start: FOOTER_MOTION.start,
           once: true,
         },
       });
@@ -84,7 +84,7 @@ export function useFooterAnimation(scopeRef) {
       if (columns.length) {
         timeline.from(
           columns,
-          { autoAlpha: 0, y: travel, duration: contentDuration, stagger },
+          { autoAlpha: 0, y: travel, duration: contentDuration, stagger: staggerFor(columns.length) },
           0,
         );
       }
@@ -93,8 +93,8 @@ export function useFooterAnimation(scopeRef) {
         timeline.fromTo(
           headingUnderlines,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.6, stagger: 0.1, ease: 'power2.inOut' },
-          0.15,
+          { scaleX: 1, duration: 0.18, stagger: staggerFor(headingUnderlines.length), ease: 'power2.inOut' },
+          0,
         );
       }
 
@@ -104,8 +104,8 @@ export function useFooterAnimation(scopeRef) {
           {
             scaleX: 0,
             transformOrigin: 'left center',
-            duration: 0.8,
-            stagger: FOOTER_MOTION.stagger,
+            duration: 0.18,
+            stagger: staggerFor(dividers.length),
             ease: 'power2.inOut',
           },
           0,
@@ -116,7 +116,7 @@ export function useFooterAnimation(scopeRef) {
         timeline.from(
           eyebrow,
           { autoAlpha: 0, y: 12, duration: contentDuration * 0.75 },
-          0.05,
+          0,
         );
       }
 
@@ -127,18 +127,18 @@ export function useFooterAnimation(scopeRef) {
             autoAlpha: 0,
             yPercent: 110,
             duration: headingDuration,
-            stagger,
+            stagger: staggerFor(split.words.length),
             ease: 'power4.out',
             clearProps: 'opacity,visibility,transform',
             onComplete: () => split.revert(),
           },
-          0.1,
+          0,
         );
       } else if (heading) {
         timeline.from(
           heading,
           { autoAlpha: 0, y: travel, duration: headingDuration },
-          0.1,
+          0,
         );
       }
 
@@ -146,7 +146,7 @@ export function useFooterAnimation(scopeRef) {
         timeline.from(
           description,
           { autoAlpha: 0, y: travel, duration: contentDuration },
-          '-=0.55',
+          0,
         );
       }
 
@@ -154,14 +154,14 @@ export function useFooterAnimation(scopeRef) {
         timeline.from(
           ctaLink,
           { autoAlpha: 0, y: travel * 0.75, duration: contentDuration },
-          '-=0.45',
+          0,
         );
       }
 
       if (identity.length) {
         timeline.from(
           identity,
-          { autoAlpha: 0, y: travel * 0.75, duration: contentDuration, stagger: FOOTER_MOTION.stagger },
+          { autoAlpha: 0, y: travel * 0.75, duration: contentDuration, stagger: staggerFor(identity.length) },
           0,
         );
       }
@@ -169,8 +169,8 @@ export function useFooterAnimation(scopeRef) {
       if (revealLinks.length) {
         timeline.from(
           revealLinks,
-          { autoAlpha: 0, y: travel * 0.75, duration: contentDuration, stagger },
-          '-=0.4',
+          { autoAlpha: 0, y: travel * 0.75, duration: contentDuration, stagger: staggerFor(revealLinks.length) },
+          0,
         );
       }
 
@@ -178,7 +178,7 @@ export function useFooterAnimation(scopeRef) {
         timeline.from(
           bottom,
           { autoAlpha: 0, y: travel * 0.5, duration: contentDuration },
-          '-=0.3',
+          0,
         );
       }
 
@@ -192,10 +192,10 @@ export function useFooterAnimation(scopeRef) {
           {
             autoAlpha: 1,
             '--watermark-letter-spacing': '0.15em',
-            duration: 1.1,
+            duration: 0.18,
             ease: 'power3.out',
           },
-          0.3,
+          0,
         );
       }
 
@@ -207,7 +207,7 @@ export function useFooterAnimation(scopeRef) {
       };
     });
 
-    // --- Hover + keyboard choreography; transforms/opacity only, always 0.25s. ---
+    // --- Hover + keyboard choreography; transforms/opacity only. ---
     motionMedia.add(MOTION_OK_QUERY, () => {
       const listeners = [];
       const tweens = [];
@@ -334,7 +334,7 @@ export function useFooterAnimation(scopeRef) {
             trigger: scope,
             start: 'top bottom',
             end: 'bottom bottom',
-            scrub: 0.3,
+            scrub: 0.1,
           },
         });
         tweens.push(endLineTween);
@@ -343,12 +343,12 @@ export function useFooterAnimation(scopeRef) {
       // Hovering (or focusing within) the page-end footer zone wakes the
       // watermark spacing and brightens the end line.
       const onEndEnter = () => {
-        if (hoverWatermark) to(hoverWatermark, { '--watermark-letter-spacing': '0.22em', duration: 0.45 });
-        to(endLine, { opacity: 1, duration: 0.3 });
+        if (hoverWatermark) to(hoverWatermark, { '--watermark-letter-spacing': '0.22em', duration: 0.14 });
+        to(endLine, { opacity: 1, duration: 0.14 });
       };
       const onEndLeave = () => {
-        if (hoverWatermark) to(hoverWatermark, { '--watermark-letter-spacing': '0.15em', duration: 0.45 });
-        to(endLine, { opacity: 0.7, duration: 0.3 });
+        if (hoverWatermark) to(hoverWatermark, { '--watermark-letter-spacing': '0.15em', duration: 0.14 });
+        to(endLine, { opacity: 0.7, duration: 0.14 });
       };
       listen(scope, 'mouseenter', onEndEnter);
       listen(scope, 'mouseleave', onEndLeave);

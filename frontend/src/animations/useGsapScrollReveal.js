@@ -2,6 +2,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ScrollTrigger } from './registerGsap.js';
 import {
   BREAKPOINT_QUERIES,
+  cappedStagger,
   isAwaitingScroll,
   motionPresetFor,
 } from './animationPresets.js';
@@ -26,6 +27,7 @@ export function useGsapScrollReveal(scopeRef, selector, options = {}) {
 
     motionMedia.add(BREAKPOINT_QUERIES, (context) => {
       const preset = motionPresetFor(context.conditions).reveal;
+      const effectiveStagger = cappedStagger(targets.length, preset.stagger);
       const pending = targets.filter((element) => isAwaitingScroll(element));
       const visible = targets.filter((element) => !pending.includes(element));
 
@@ -39,7 +41,7 @@ export function useGsapScrollReveal(scopeRef, selector, options = {}) {
           autoAlpha: 0,
           y: preset.y,
           duration: preset.duration,
-          stagger: preset.stagger,
+          stagger: effectiveStagger,
           ease,
           clearProps: 'opacity,visibility,transform',
         });
@@ -54,7 +56,7 @@ export function useGsapScrollReveal(scopeRef, selector, options = {}) {
               autoAlpha: 1,
               y: 0,
               duration: preset.duration,
-              stagger: preset.stagger,
+              stagger: effectiveStagger,
               ease,
               overwrite: 'auto',
               clearProps: 'opacity,visibility,transform',

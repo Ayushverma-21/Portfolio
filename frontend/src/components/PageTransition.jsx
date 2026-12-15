@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion, ScrollTrigger } from '../animations/registerGsap.js';
 import {
-  createCoverTimeline,
   createRevealTimeline,
   playTimeline,
 } from '../animations/pageTransition.js';
@@ -94,15 +93,6 @@ export default function PageTransition({ children }) {
     }
   }, []);
 
-  const cover = useCallback(async (direction = 1, timing = timingRef.current) => {
-    if (!overlayRef.current) return;
-    await play(createCoverTimeline(overlayRef.current, {
-      direction,
-      pageTargets: getPageTargets(scopeRef.current),
-      timing,
-    }));
-  }, [play]);
-
   const reveal = useCallback(async (
     direction = 1,
     detail = {},
@@ -142,12 +132,12 @@ export default function PageTransition({ children }) {
         return;
       }
 
-      await cover(direction, timing);
-      const pause = gsap.timeline({ paused: true });
-      pause.to({ value: 0 }, { value: 1, duration: timing.between });
-      await play(pause);
-
-      // React Router navigates only after the viewport is safely covered.
+      // Navigate immediately on click: cover the viewport instantly (no exit
+      // animation or pause before routing), swap the route under the overlay,
+      // then reveal the new page right away.
+      if (overlayRef.current) {
+        gsap.set(overlayRef.current, { autoAlpha: 1, xPercent: 0, pointerEvents: 'auto' });
+      }
       navigate(to);
       await nextFrame();
       scrollToLocation(to);
@@ -161,7 +151,7 @@ export default function PageTransition({ children }) {
         gsap.set(overlayRef.current, { autoAlpha: 0, xPercent: 0, pointerEvents: 'none' });
       }
     }
-  }, [cover, navigate, reveal]);
+  }, [navigate, reveal]);
 
   // Support browser Back / Forward (POP) as reverse- or forward-capable transitions.
   useLayoutEffect(() => {

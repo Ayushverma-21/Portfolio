@@ -15,10 +15,6 @@ function ProjectsContent({ entranceRevision }) {
     dependencies: [entranceRevision],
   });
   useGsapStaggerReveal(pageRef, '[data-gsap-project-card]', {
-    staggerMultiplier: 1.5,
-    // On a page transition, let the heading reveal start first. Direct loads
-    // still animate immediately because no transition event has fired.
-    delay: entranceRevision > 0 ? 0.24 : 0,
     dependencies: [entranceRevision],
   });
 

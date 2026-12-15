@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { contactLinks } from '../contact.js';
 import { EDUCATION } from '../education.js';
 import { useOwnerDownload } from './OwnerDownloadProvider.jsx';
@@ -22,7 +22,7 @@ const MENU_DESCRIPTION =
   'Building reliable software, scalable backend systems, and meaningful digital experiences.';
 
 const SOCIAL_BUTTON_CLASS =
-  'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition-[color,background-color,border-color] duration-200 hover:border-burnt-bright hover:bg-burnt-bright hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal';
+  'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition-[color,background-color,border-color] duration-150 hover:border-burnt-bright hover:bg-burnt-bright hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal';
 
 /**
  * Compact floating navigation panel. Presentation only: open state, routing
@@ -117,10 +117,10 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
               type="button"
               aria-label="Close navigation menu"
               onClick={requestClose}
-              className="group inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-3.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-[color,background-color,border-color] duration-200 hover:border-burnt-bright hover:bg-burnt-bright/10 hover:text-burnt-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+              className="group inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-3.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-[color,background-color,border-color] duration-150 hover:border-burnt-bright hover:bg-burnt-bright/10 hover:text-burnt-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
             >
               Close
-              <CloseIcon size={15} className="transition-transform duration-300 group-hover:rotate-90" />
+              <CloseIcon size={15} className="transition-transform duration-150 group-hover:rotate-90" />
             </button>
           </div>
 
@@ -137,15 +137,15 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
                         restoreFocusRef.current = false;
                         onNavigate(event, item);
                       }}
-                      className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 transition-[background-color,color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal sm:gap-4 sm:px-4 ${
+                      className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal sm:gap-4 sm:px-4 ${
                         item.active ? 'text-burnt-bright' : 'text-white hover:bg-burnt-bright/10'
                       }`}
                     >
-                      <span className="inline-flex min-w-0 items-center gap-3 transition-transform duration-200 group-hover:translate-x-1 sm:gap-4">
+                      <span className="inline-flex min-w-0 items-center gap-3 transition-transform duration-150 group-hover:translate-x-1 sm:gap-4">
                         <MaterialIcon
                           name={item.icon}
                           size={19}
-                          className={`shrink-0 transition-colors duration-200 ${
+                          className={`shrink-0 transition-colors duration-150 ${
                             item.active ? 'text-burnt-bright' : 'text-white/40 group-hover:text-burnt-bright'
                           }`}
                         />
@@ -153,7 +153,7 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
                           <span className="min-w-0">{item.label}</span>
                           <span
                             aria-hidden="true"
-                            className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-burnt-bright transition-transform duration-300 group-hover:scale-x-100"
+                            className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-burnt-bright transition-transform duration-150 group-hover:scale-x-100"
                           />
                           {item.badge && (
                             <span
@@ -168,7 +168,7 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
                       </span>
                       <ArrowUpRightIcon
                         size={18}
-                        className={`ml-auto shrink-0 transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
+                        className={`ml-auto shrink-0 transition-[transform,color] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
                           item.active ? 'text-burnt-bright' : 'text-white/35 group-hover:text-burnt-bright'
                         }`}
                       />
@@ -282,11 +282,11 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
                   <button
                     type="button"
                     onClick={(event) => openOwnerDownload(event.currentTarget)}
-                    aria-label="Download résumé (owner password required)"
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[11px] font-semibold tracking-[0.12em] text-charcoal uppercase transition-[background-color,color] duration-200 hover:bg-burnt-bright hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
+                    aria-label="Download rÃ©sumÃ© (owner password required)"
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[11px] font-semibold tracking-[0.12em] text-charcoal uppercase transition-[background-color,color] duration-150 hover:bg-burnt-bright hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
                   >
                     <DownloadIcon size={15} />
-                    Download Résumé
+                    Download RÃ©sumÃ©
                   </button>
                 </div>
               )}

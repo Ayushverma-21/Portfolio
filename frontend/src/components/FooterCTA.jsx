@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+﻿import { useLocation } from 'react-router-dom';
 import { usePageTransition } from '../usePageTransition.js';
 import { ArrowUpRightIcon } from './Icons.jsx';
 import { footerHref, handleFooterNavigate } from './FooterNavigation.jsx';
@@ -47,7 +47,7 @@ export default function FooterCTA() {
         <a
           href={contactHref}
           data-footer-cta-link
-          className="group mt-2 inline-flex min-h-12 max-w-full items-center gap-4 rounded-full bg-ink px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-paper uppercase transition-colors duration-300 hover:bg-burnt-deep hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper sm:text-sm"
+          className="group mt-2 inline-flex min-h-12 max-w-full items-center gap-4 rounded-full bg-ink px-6 py-3.5 text-xs font-semibold tracking-[0.14em] text-paper uppercase transition-colors duration-150 hover:bg-burnt-deep hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper sm:text-sm"
           onClick={(event) =>
             handleFooterNavigate(event, contactHref, { isProjectsPage, transitionTo })
           }
@@ -55,7 +55,7 @@ export default function FooterCTA() {
           <span>Get in Touch</span>
           <span
             aria-hidden="true"
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper-alt text-ink transition-colors duration-300 group-hover:bg-white group-hover:text-burnt-deep"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-paper-alt text-ink transition-colors duration-150 group-hover:bg-white group-hover:text-burnt-deep"
           >
             <span data-footer-cta-arrow className="inline-flex">
               <ArrowUpRightIcon size={15} />

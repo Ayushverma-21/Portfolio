@@ -28,7 +28,7 @@ export function useWhatsAppGsap(ref, variant = 'contact', enabled = true) {
           autoAlpha: 1,
           scale: 1,
           y: 0,
-          duration: 0.45,
+          duration: 0.18,
           ease: 'power3.out',
           overwrite: 'auto',
         },
@@ -47,7 +47,7 @@ export function useWhatsAppGsap(ref, variant = 'contact', enabled = true) {
       const hoverLift = isFloating ? -2 : -1;
       const listeners = [];
 
-      const to = (vars, duration = 0.22) => {
+      const to = (vars, duration = 0.14) => {
         if (prefersReducedMotion()) return;
         gsap.to(element, {
           duration,
@@ -64,7 +64,7 @@ export function useWhatsAppGsap(ref, variant = 'contact', enabled = true) {
       const onEnter = () => to(hoverPosition());
       const onLeave = () => to(restPosition());
       const onPress = () => to({ scale: pressScale, y: 0 }, 0.1);
-      const onRelease = () => to(hovered() ? hoverPosition() : restPosition(), 0.18);
+      const onRelease = () => to(hovered() ? hoverPosition() : restPosition(), 0.14);
       const onKeyDown = (event) => {
         if (!KEYBOARD_ACTIVATION_KEYS.has(event.key)) return;
         onPress();

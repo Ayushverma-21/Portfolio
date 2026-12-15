@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+﻿import { useLayoutEffect, useRef, useState } from 'react';
 import { SITE_NAV_ITEMS } from '../siteNavigation.js';
 import { usePageTransition } from '../usePageTransition.js';
+import { scrollToTarget } from '../animations/scrollToTarget.js';
 import NavigationMenu from './NavigationMenu.jsx';
 import SiteLogo from './SiteLogo.jsx';
 import {
@@ -71,7 +72,7 @@ function NavigationBar({
               aria-current={item.active && enabled && !menuOpen ? 'location' : undefined}
               title={item.label}
               onClick={(event) => onNavigate(event, item)}
-              className={`group inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-[10px] font-semibold tracking-[0.08em] uppercase leading-none transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-burnt lg:px-2.5 lg:py-2 xl:px-3.5 xl:text-[11px] ${
+              className={`group inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-[10px] font-semibold tracking-[0.08em] uppercase leading-none transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-burnt lg:px-2.5 lg:py-2 xl:px-3.5 xl:text-[11px] ${
                 item.active
                   ? 'text-white'
                   : 'text-white/75 hover:bg-white/10 hover:text-white'
@@ -110,7 +111,7 @@ function NavigationBar({
             aria-expanded={menuOpen}
             aria-controls="hero-menu-drawer"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="group inline-flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 text-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-200 hover:border-white hover:bg-white hover:text-burnt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-burnt sm:h-11 sm:w-auto sm:px-4"
+            className="group inline-flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 text-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.25)] backdrop-blur-md transition-all duration-150 hover:border-white hover:bg-white hover:text-burnt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-burnt sm:h-11 sm:w-auto sm:px-4"
           >
             <span className="hidden text-[11px] font-semibold tracking-[0.14em] uppercase sm:inline">
               {menuOpen ? 'Close' : 'Menu'}
@@ -185,7 +186,21 @@ export default function PortfolioNavbar({
       transitionTo(item.href);
       return;
     }
-    // Preserve native same-page fragment scrolling + hashchange on the homepage.
+    if (item.href.startsWith('#')) {
+      scrollToSection(event, item.href);
+    }
+  }
+
+  // Same-page sections scroll via GSAP capped at 300ms (instant when reduced
+  // motion is preferred); the fragment still updates so deep links/Back work
+  // and the scroll-spy tracks the tween via scroll events.
+  function scrollToSection(event, href, { focusTarget = false } = {}) {
+    const target = document.querySelector(href);
+    if (!target) return;
+    event.preventDefault();
+    if (window.location.hash !== href) window.history.pushState(null, '', href);
+    if (focusTarget) target.focus({ preventScroll: true });
+    scrollToTarget(target);
   }
 
   function onDrawerNavigate(event, item) {
@@ -198,7 +213,7 @@ export default function PortfolioNavbar({
       return;
     }
     if (item.href.startsWith('#')) {
-      document.querySelector(item.href)?.focus({ preventScroll: true });
+      scrollToSection(event, item.href, { focusTarget: true });
       return;
     }
     event.preventDefault();

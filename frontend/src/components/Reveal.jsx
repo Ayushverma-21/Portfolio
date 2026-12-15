@@ -30,7 +30,7 @@ export function Reveal({ children, className = '', delay = 0 }) {
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ transitionDelay: `${Math.min(Math.max(delay, 0), 100)}ms` }}
       className={`reveal-section ${
         visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
       } ${className}`}

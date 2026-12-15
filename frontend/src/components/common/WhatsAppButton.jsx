@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+﻿import { useRef } from 'react';
 import { useWhatsAppGsap } from '../../animations/useWhatsAppGsap.js';
 import { contactConfig } from '../../config/contact.js';
 import { createWhatsAppUrl } from '../../utils/whatsapp.js';
@@ -7,11 +7,11 @@ import { WhatsAppIcon } from '../Icons.jsx';
 const FOCUS_CLASS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4';
 
-const FOOTER_CLASS = `${FOCUS_CLASS} group inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-hairline bg-paper-alt text-ink-muted transition-[color,background-color,border-color] duration-300 hover:border-ink hover:bg-ink hover:text-paper focus-visible:text-paper focus-visible:ring-offset-paper motion-reduce:transition-none`;
+const FOOTER_CLASS = `${FOCUS_CLASS} group inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-hairline bg-paper-alt text-ink-muted transition-[color,background-color,border-color] duration-150 hover:border-ink hover:bg-ink hover:text-paper focus-visible:text-paper focus-visible:ring-offset-paper motion-reduce:transition-none`;
 
-const CONTACT_CLASS = `${FOCUS_CLASS} group inline-flex min-h-12 w-full max-w-full cursor-pointer items-center justify-center gap-2.5 rounded-sm border border-ink bg-ink px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-burnt hover:bg-burnt focus-visible:ring-offset-paper-alt sm:w-auto motion-reduce:transition-none`;
+const CONTACT_CLASS = `${FOCUS_CLASS} group inline-flex min-h-12 w-full max-w-full cursor-pointer items-center justify-center gap-2.5 rounded-sm border border-ink bg-ink px-5 py-3 text-xs font-semibold tracking-[0.14em] text-white uppercase shadow-sm transition-[color,background-color,border-color,box-shadow] duration-150 hover:border-burnt hover:bg-burnt focus-visible:ring-offset-paper-alt sm:w-auto motion-reduce:transition-none`;
 
-const FLOATING_CLASS = `${FOCUS_CLASS} group inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ink bg-ink text-paper shadow-lg transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-burnt hover:bg-burnt focus-visible:ring-offset-paper motion-reduce:transition-none`;
+const FLOATING_CLASS = `${FOCUS_CLASS} group inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ink bg-ink text-paper shadow-lg transition-[color,background-color,border-color,box-shadow] duration-150 hover:border-burnt hover:bg-burnt focus-visible:ring-offset-paper motion-reduce:transition-none`;
 
 const VARIANT_CLASSES = {
   footer: FOOTER_CLASS,

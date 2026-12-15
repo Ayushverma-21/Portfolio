@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { contactLinks } from '../contact.js';
 import { MailIcon } from './Icons.jsx';
 import FooterSocialLinks, { isFooterEmailVisible } from './FooterSocialLinks.jsx';
@@ -90,7 +90,7 @@ export default function FooterConnect({ profile = {} }) {
           </span>
           <a
             href={emailHref}
-            className="min-w-0 max-w-full flex-1 break-all text-sm font-medium text-ink underline-offset-4 transition-colors duration-300 hover:text-burnt hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper-alt"
+            className="min-w-0 max-w-full flex-1 break-all text-sm font-medium text-ink underline-offset-4 transition-colors duration-150 hover:text-burnt hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper-alt"
           >
             {email}
           </a>
@@ -99,7 +99,7 @@ export default function FooterConnect({ profile = {} }) {
             data-footer-copy
             onClick={copyEmail}
             aria-label="Copy email address"
-            className="inline-flex min-h-9 min-w-[72px] shrink-0 cursor-pointer items-center justify-center rounded-sm border border-hairline bg-paper px-3 py-1.5 text-xs font-semibold text-ink-muted transition-[color,background-color,border-color] duration-300 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper-alt"
+            className="inline-flex min-h-9 min-w-[72px] shrink-0 cursor-pointer items-center justify-center rounded-sm border border-hairline bg-paper px-3 py-1.5 text-xs font-semibold text-ink-muted transition-[color,background-color,border-color] duration-150 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper-alt"
           >
             {copyLabel}
           </button>

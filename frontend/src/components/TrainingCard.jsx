@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { safeUrl } from '../profile.js';
 import CertificateThumbnail from './CertificateThumbnail.jsx';
 import CredentialActions from './CredentialActions.jsx';
@@ -38,7 +38,7 @@ export default function TrainingCard({ training, onViewCertificate }) {
   const skills = Array.isArray(training?.skills) ? training.skills.filter(Boolean) : [];
   const startDate = training?.startDate || '';
   const endDate = training?.endDate || '';
-  const period = [startDate, endDate].filter(Boolean).join(' – ');
+  const period = [startDate, endDate].filter(Boolean).join(' â€“ ');
   const duration = training?.duration || period;
   const hasCertificate = Boolean(
     safeUrl(training?.certificateImage) || safeUrl(training?.certificatePdf),
@@ -48,7 +48,7 @@ export default function TrainingCard({ training, onViewCertificate }) {
     <article
       data-certificate-card
       data-training-card
-      className="group flex h-full min-w-0 flex-col rounded-sm border border-hairline bg-paper p-5 shadow-sm transition-colors duration-300 hover:border-ink/30 hover:shadow-md focus-within:border-ink/30 sm:p-6"
+      className="group flex h-full min-w-0 flex-col rounded-sm border border-hairline bg-paper p-5 shadow-sm transition-colors duration-150 hover:border-ink/30 hover:shadow-md focus-within:border-ink/30 sm:p-6"
     >
       <CertificateThumbnail
         src={training?.certificateImage || ''}

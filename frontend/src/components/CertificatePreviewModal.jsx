@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, MOTION_OK_QUERY } from '../animations/registerGsap.js';
 import {
@@ -160,8 +160,8 @@ export default function CertificatePreviewModal({ open = false, certificate = nu
       motionMedia.add(MOTION_OK_QUERY, () => {
         const timeline = gsap.timeline({ onComplete: finishClose });
         timeline
-          .to(dialog, { autoAlpha: 0, y: 16, scale: 0.98, duration: 0.25, ease: 'power2.in' })
-          .to(overlay, { autoAlpha: 0, duration: 0.25, ease: 'power2.inOut' }, '-=0.15');
+          .to(dialog, { autoAlpha: 0, y: 16, scale: 0.98, duration: 0.12, ease: 'power2.in' }, 0)
+          .to(overlay, { autoAlpha: 0, duration: 0.12, ease: 'power2.inOut' }, 0);
         return () => timeline.kill();
       });
       motionMedia.add(REDUCED_MOTION_QUERY, () => { finishClose(); });
@@ -172,8 +172,8 @@ export default function CertificatePreviewModal({ open = false, certificate = nu
 
         const timeline = gsap.timeline();
         timeline
-          .to(overlay, { autoAlpha: 1, duration: 0.25, ease: 'power2.out' })
-          .to(dialog, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: 'power3.out' }, '-=0.12');
+          .to(overlay, { autoAlpha: 1, duration: 0.15, ease: 'power2.out' }, 0)
+          .to(dialog, { autoAlpha: 1, y: 0, scale: 1, duration: 0.15, ease: 'power3.out' }, 0);
 
         focusCloseButton();
         return () => timeline.kill();
@@ -230,7 +230,7 @@ export default function CertificatePreviewModal({ open = false, certificate = nu
             ref={closeButtonRef}
             type="button"
             onClick={requestClose}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-hairline bg-paper-alt text-ink transition duration-200 hover:border-burnt hover:text-burnt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-hairline bg-paper-alt text-ink transition duration-150 hover:border-burnt hover:text-burnt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt"
             aria-label="Close certificate preview"
             data-certificate-action
           >
@@ -254,7 +254,7 @@ export default function CertificatePreviewModal({ open = false, certificate = nu
                       src={source}
                       alt={`${title} original certificate`}
                       onError={() => setImageFailed(true)}
-                      className="mx-auto max-h-[60dvh] max-w-full object-contain transition-transform duration-200"
+                      className="mx-auto max-h-[60dvh] max-w-full object-contain transition-transform duration-150"
                       style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
                       draggable="false"
                     />
@@ -276,7 +276,7 @@ export default function CertificatePreviewModal({ open = false, certificate = nu
                       aria-label="Zoom out certificate"
                       data-certificate-action
                     >
-                      <span aria-hidden="true" className="mr-1.5 text-base leading-none">−</span>
+                      <span aria-hidden="true" className="mr-1.5 text-base leading-none">âˆ’</span>
                       Zoom out
                     </button>
                     <button

@@ -9,6 +9,6 @@ export function useEducationAnimation(scopeRef) {
   useGsapHoverLift(scopeRef, EDUCATION_CARDS_SELECTOR, {
     scale: 1.01,
     lift: -2,
-    duration: 0.25,
+    duration: 0.14,
   });
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, MOTION_OK_QUERY, prefersReducedMotion } from '../animations/registerGsap.js';
 import { acquireScrollLock, releaseScrollLock } from '../utils/scrollLock.js';
@@ -23,7 +23,7 @@ function focusableElements(container) {
 }
 
 /**
- * Small password prompt guarding the owner-only résumé download.
+ * Small password prompt guarding the owner-only rÃ©sumÃ© download.
  * `onSubmit(password)` resolves on success (the caller downloads the file)
  * and rejects with an Error whose message is shown inline.
  */
@@ -100,7 +100,7 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
   // dialog at opacity 0 / visibility hidden silently fails in Chrome.
   useEffect(() => {
     if (!rendered || closing) return undefined;
-    const delay = prefersReducedMotion() ? 0 : 360;
+    const delay = prefersReducedMotion() ? 0 : 150;
     const timer = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), delay);
     return () => window.clearTimeout(timer);
   }, [rendered, closing]);
@@ -160,8 +160,8 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
       motionMedia.add(MOTION_OK_QUERY, () => {
         const timeline = gsap.timeline({ onComplete: finishClose });
         timeline
-          .to(dialog, { autoAlpha: 0, y: 12, scale: 0.98, duration: 0.22, ease: 'power2.in' })
-          .to(overlay, { autoAlpha: 0, duration: 0.22, ease: 'power2.inOut' }, '-=0.12');
+          .to(dialog, { autoAlpha: 0, y: 12, scale: 0.98, duration: 0.12, ease: 'power2.in' }, 0)
+          .to(overlay, { autoAlpha: 0, duration: 0.12, ease: 'power2.inOut' }, 0);
         return () => timeline.kill();
       });
       motionMedia.add(REDUCED_MOTION_QUERY, () => { finishClose(); });
@@ -171,8 +171,8 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
         gsap.set(dialog, { autoAlpha: 0, y: 18, scale: 0.97 });
         const timeline = gsap.timeline();
         timeline
-          .to(overlay, { autoAlpha: 1, duration: 0.22, ease: 'power2.out' })
-          .to(dialog, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35, ease: 'power3.out' }, '-=0.1');
+          .to(overlay, { autoAlpha: 1, duration: 0.15, ease: 'power2.out' }, 0)
+          .to(dialog, { autoAlpha: 1, y: 0, scale: 1, duration: 0.15, ease: 'power3.out' }, 0);
         focusInput();
         return () => timeline.kill();
       });
@@ -194,7 +194,7 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
       await onSubmit?.(password);
       onClose?.();
     } catch (submitError) {
-      setError(submitError?.message || 'Could not download the résumé. Please try again.');
+      setError(submitError?.message || 'Could not download the rÃ©sumÃ©. Please try again.');
       setPassword('');
       inputRef.current?.focus({ preventScroll: true });
       inputRef.current?.select?.();
@@ -206,7 +206,7 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
   if (!rendered) return null;
 
   const pillBase =
-    'inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
+    'inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
   return (
     <div
@@ -229,14 +229,14 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-burnt-deep">Owner only</p>
             <h2 id="owner-password-title" className="mt-1 font-display text-2xl leading-snug font-semibold tracking-[-0.02em]">
-              Download résumé
+              Download rÃ©sumÃ©
             </h2>
           </div>
           <button
             type="button"
             onClick={requestClose}
             disabled={pending}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-paper-alt text-ink transition duration-300 hover:border-burnt hover:bg-burnt hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-paper-alt text-ink transition duration-150 hover:border-burnt hover:bg-burnt hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt disabled:cursor-not-allowed disabled:opacity-45"
             aria-label="Close owner password prompt"
           >
             <CloseIcon size={18} />
@@ -308,7 +308,7 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
               {pending ? (
                 <>
                   <LoaderIcon size={16} className="animate-spin motion-reduce:animate-none" />
-                  Downloading…
+                  Downloadingâ€¦
                 </>
               ) : (
                 <>

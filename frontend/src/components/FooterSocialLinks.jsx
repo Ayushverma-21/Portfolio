@@ -1,4 +1,4 @@
-import { contactLinks, githubLinks } from '../contact.js';
+﻿import { contactLinks, githubLinks } from '../contact.js';
 import { safeUrl } from '../profile.js';
 import WhatsAppButton from './common/WhatsAppButton.jsx';
 import { FacebookIcon, GithubIcon, InstagramIcon, LinkedinIcon, MailIcon, XIcon } from './Icons.jsx';
@@ -118,7 +118,7 @@ export default function FooterSocialLinks({ profile = {}, showHeading = false })
                 title={tooltip}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
-                className="group inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-hairline bg-paper-alt text-ink-muted transition-[color,background-color,border-color] duration-300 hover:border-ink hover:bg-ink hover:text-paper focus-visible:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
+                className="group inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-hairline bg-paper-alt text-ink-muted transition-[color,background-color,border-color] duration-150 hover:border-ink hover:bg-ink hover:text-paper focus-visible:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-4 focus-visible:ring-offset-paper"
               >
                 <Icon size={16} />
               </a>
