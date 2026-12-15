@@ -14,7 +14,7 @@ export const RESUME_PREVIEW_MANIFEST_URL = '/resume-preview/manifest.json';
 export const RESUME_PREVIEW_IMAGES = ['/resume-preview/page-1.jpg'];
 
 /**
- * Download the original résumé PDF after verifying the owner password with
+ * Download the original resume PDF after verifying the owner password with
  * the server. Throws an Error carrying the server message on failure.
  */
 export async function downloadResumeForOwner(password, signal) {
@@ -30,7 +30,7 @@ export async function downloadResumeForOwner(password, signal) {
     const serverMessage =
       (typeof payload?.detail === 'string' && payload.detail.trim()) ||
       (typeof payload?.message === 'string' && payload.message.trim());
-    const error = new Error(serverMessage || 'Could not download the résumé. Please try again.');
+    const error = new Error(serverMessage || 'Could not download the resume. Please try again.');
     error.status = response.status;
     throw error;
   }
@@ -47,12 +47,12 @@ export async function downloadResumeForOwner(password, signal) {
 }
 
 export function validateResumeFile(file) {
-  if (!file) return 'Choose a PDF résumé.';
+  if (!file) return 'Choose a PDF resume.';
   if (file.size === 0) return 'The selected PDF is empty.';
-  if (file.size > MAX_RESUME_BYTES) return 'Résumé PDF must be 5 MB or smaller.';
+  if (file.size > MAX_RESUME_BYTES) return 'Resume PDF must be 5 MB or smaller.';
 
   const name = typeof file.name === 'string' ? file.name : '';
-  if (!name.toLowerCase().endsWith('.pdf')) return 'Résumé must be a PDF file.';
+  if (!name.toLowerCase().endsWith('.pdf')) return 'Resume must be a PDF file.';
 
   return '';
 }
@@ -90,7 +90,7 @@ export async function uploadResume(file, uploadKey, signal) {
       (typeof payload?.detail === 'string' && payload.detail.trim()) ||
       (typeof payload?.message === 'string' && payload.message.trim());
     const status = response.status ? ` (HTTP ${response.status})` : '';
-    throw new Error(serverMessage || `Could not upload résumé. Please try again.${status}`);
+    throw new Error(serverMessage || `Could not upload resume. Please try again.${status}`);
   }
 
   return payload;

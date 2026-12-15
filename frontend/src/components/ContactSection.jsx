@@ -129,7 +129,7 @@ export default function ContactSection({ profile }) {
                 </OptionalLink>
                 <a href="#resume" className={CONTACT_LINK_CLASS}>
                   <FileTextIcon size={13} />
-                  Résumé
+                  Resume
                 </a>
               </div>
 

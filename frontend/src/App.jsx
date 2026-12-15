@@ -42,7 +42,7 @@ export default function App() {
               {/* Section order mirrors SITE_NAV_ITEMS: Home (Hero) → About
                   (incl. Education, then Skills) → Projects showcase →
                   Training & Certifications → Contact → Footer. The auxiliary
-                  Résumé download section is retained after Projects. */}
+                  Resume download section is retained after Projects. */}
               <main id="main" tabIndex="-1" className="page-transition-content">
                 <AboutSection />
                 <SelectedWorkSection projects={projects} status="success" />

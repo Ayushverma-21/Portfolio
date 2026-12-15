@@ -23,7 +23,7 @@ function focusableElements(container) {
 }
 
 /**
- * Small password prompt guarding the owner-only rÃ©sumÃ© download.
+ * Small password prompt guarding the owner-only resume download.
  * `onSubmit(password)` resolves on success (the caller downloads the file)
  * and rejects with an Error whose message is shown inline.
  */
@@ -194,7 +194,7 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
       await onSubmit?.(password);
       onClose?.();
     } catch (submitError) {
-      setError(submitError?.message || 'Could not download the rÃ©sumÃ©. Please try again.');
+      setError(submitError?.message || 'Could not download the resume. Please try again.');
       setPassword('');
       inputRef.current?.focus({ preventScroll: true });
       inputRef.current?.select?.();
@@ -229,7 +229,7 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-burnt-deep">Owner only</p>
             <h2 id="owner-password-title" className="mt-1 font-display text-2xl leading-snug font-semibold tracking-[-0.02em]">
-              Download rÃ©sumÃ©
+              Download resume
             </h2>
           </div>
           <button
@@ -308,7 +308,7 @@ export default function OwnerPasswordDialog({ open = false, onClose, onSubmit, t
               {pending ? (
                 <>
                   <LoaderIcon size={16} className="animate-spin motion-reduce:animate-none" />
-                  Downloadingâ€¦
+                  Downloading…
                 </>
               ) : (
                 <>

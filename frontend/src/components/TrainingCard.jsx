@@ -38,7 +38,7 @@ export default function TrainingCard({ training, onViewCertificate }) {
   const skills = Array.isArray(training?.skills) ? training.skills.filter(Boolean) : [];
   const startDate = training?.startDate || '';
   const endDate = training?.endDate || '';
-  const period = [startDate, endDate].filter(Boolean).join(' â€“ ');
+  const period = [startDate, endDate].filter(Boolean).join(' – ');
   const duration = training?.duration || period;
   const hasCertificate = Boolean(
     safeUrl(training?.certificateImage) || safeUrl(training?.certificatePdf),

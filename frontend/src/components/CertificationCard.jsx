@@ -28,7 +28,7 @@ export default function CertificationCard({ certification = {}, onViewCertificat
   const credentialId = certification.credentialId || '';
   const programDates =
     certification.dateRange ||
-    [certification.startDate, certification.endDate].filter(Boolean).join(' â€“ ') ||
+    [certification.startDate, certification.endDate].filter(Boolean).join(' – ') ||
     certification.issueDate ||
     '';
   const datesLabel =

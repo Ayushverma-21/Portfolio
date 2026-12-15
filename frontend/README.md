@@ -38,7 +38,7 @@ Place local assets in `frontend/public/` (create the folder when adding assets);
 - Content configuration and URL validation checks passed, including rejecting script URLs and protocol-relative URLs.
 - `npm run build` now succeeds with Vite 6.4.6 and produces `dist/`.
 - GSAP page transitions and scroll reveals were checked in headless Chrome at 320–1920 px, including Back/Forward, direct route loads, rapid clicks, reduced motion, the mobile drawer, and hover cleanup. See `../VERIFICATION.md`.
-- Backend-dependent résumé availability and API states still need the Spring Boot application running; the animation checks did not exercise them.
+- Backend-dependent resume availability and API states still need the Spring Boot application running; the animation checks did not exercise them.
 - Pending: any remaining content or assets for the portfolio; see the root task files.
 
 The Phase 2 checklist in `../task.md` tracks implementation separately from missing inputs. The backend and API integration are implemented; see `../backend/README.md` and `../VERIFICATION.md`.

@@ -3,7 +3,7 @@ import { HOME_SECTION_IDS } from './siteNavigation.js';
 
 // Derived from the centralized navbar config (Home → About → Skills →
 // Projects → Training & Certifications → Contact) so scroll-spy order can
-// never drift from the nav. The auxiliary Résumé download section is not a
+// never drift from the nav. The auxiliary Resume download section is not a
 // nav target, so it is intentionally absent: its previous section stays lit.
 export const SECTION_IDS = HOME_SECTION_IDS;
 

@@ -282,11 +282,11 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
                   <button
                     type="button"
                     onClick={(event) => openOwnerDownload(event.currentTarget)}
-                    aria-label="Download rÃ©sumÃ© (owner password required)"
+                    aria-label="Download resume (owner password required)"
                     className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[11px] font-semibold tracking-[0.12em] text-charcoal uppercase transition-[background-color,color] duration-150 hover:bg-burnt-bright hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal"
                   >
                     <DownloadIcon size={15} />
-                    Download RÃ©sumÃ©
+                    Download Resume
                   </button>
                 </div>
               )}

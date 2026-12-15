@@ -108,17 +108,17 @@ try {
     (err) => err.fieldErrors?.email === 'Please enter a valid email address.',
   );
 
-  // Protected résumé upload & public availability checks
+  // Protected resume upload & public availability checks
   assert.ok(validateResumeFile(null));
   assert.ok(validateResumeFile(new File(['text'], 'resume.txt', { type: 'text/plain' })));
   const emptyPdf = new File([], 'resume.pdf', { type: 'application/pdf' });
   assert.equal(validateResumeFile(emptyPdf), 'The selected PDF is empty.');
   const invalidExtension = new File(['%PDF-'], 'resume.txt', { type: 'application/pdf' });
-  assert.equal(validateResumeFile(invalidExtension), 'Résumé must be a PDF file.');
+  assert.equal(validateResumeFile(invalidExtension), 'Resume must be a PDF file.');
   const oversizedPdf = new File([new Uint8Array(MAX_RESUME_BYTES + 1)], 'resume.pdf', {
     type: 'application/pdf',
   });
-  assert.equal(validateResumeFile(oversizedPdf), 'Résumé PDF must be 5 MB or smaller.');
+  assert.equal(validateResumeFile(oversizedPdf), 'Resume PDF must be 5 MB or smaller.');
   const pdf = new File(['%PDF-1.4\n%%EOF'], 'resume.pdf', { type: 'application/pdf' });
   assert.equal(validateResumeFile(pdf), '');
 
@@ -153,5 +153,5 @@ for (const url of ['', 'javascript:alert(1)', '//example.com', '/\\example.com']
 }
 assert.equal(safeUrl('/resume.pdf'), '/resume.pdf');
 console.log(
-  'API checks passed: projects, contact, protected résumé upload validation/submission, and download availability.',
+  'API checks passed: projects, contact, protected resume upload validation/submission, and download availability.',
 );

@@ -5,7 +5,7 @@ import OwnerPasswordDialog from './OwnerPasswordDialog.jsx';
 const OwnerDownloadContext = createContext(null);
 
 /**
- * Single, app-wide owner-password prompt for the résumé download.
+ * Single, app-wide owner-password prompt for the resume download.
  * Any descendant can call `openOwnerDownload(triggerElement)`; the element
  * (usually the clicked button) receives focus again when the prompt closes.
  */

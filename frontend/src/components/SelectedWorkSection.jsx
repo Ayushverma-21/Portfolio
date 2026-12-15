@@ -68,7 +68,7 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
                 {project.title}
               </p>
               <p className="mt-2 text-xs tracking-[0.08em] uppercase opacity-75">
-                {project.stack.slice(0, 3).join(' Â· ')}
+                {project.stack.slice(0, 3).join(' · ')}
               </p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
         <div className="mt-5">
           <h4 className="text-sm font-semibold text-ink">My contributions</h4>
           <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink-muted">
-            {project.contributions.map(item => <li key={item} className="flex gap-2"><span aria-hidden="true">â€¢</span><span>{item}</span></li>)}
+            {project.contributions.map(item => <li key={item} className="flex gap-2"><span aria-hidden="true">•</span><span>{item}</span></li>)}
           </ul>
         </div>
       )}
@@ -170,14 +170,14 @@ export default function SelectedWorkSection({ projects, status, retry }) {
           {status === 'loading' && (
             <p className="inline-flex items-center gap-2">
               <LoaderIcon size={14} className="animate-spin" />
-              Loading projectsâ€¦
+              Loading projects…
             </p>
           )}
           {status === 'error' && (
             <div className="flex flex-wrap items-center gap-4">
               <p className="inline-flex items-center gap-2">
                 <AlertCircleIcon size={15} className="text-burnt" />
-                Projects couldnâ€™t be loaded. Please try again.
+                Projects couldn’t be loaded. Please try again.
               </p>
               <button
                 type="button"

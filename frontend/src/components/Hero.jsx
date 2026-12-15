@@ -71,7 +71,7 @@ export default function Hero({ profile, projectCount = 4 }) {
               <button
                 type="button"
                 className="hero-original-button"
-                aria-label="Download résumé (owner password required)"
+                aria-label="Download resume (owner password required)"
                 onClick={(event) => openOwnerDownload(event.currentTarget)}
               >
                 Download Resume

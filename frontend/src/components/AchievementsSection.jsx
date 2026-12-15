@@ -18,7 +18,7 @@ export default function AchievementsSection() {
     {
       figure: '8.32',
       label: 'B.Tech CGPA',
-      detail: 'Computer Science & Engineering, Axis Institute (2022â€“2026).',
+      detail: 'Computer Science & Engineering, Axis Institute (2022–2026).',
       icon: GraduationCapIcon,
     },
   ];

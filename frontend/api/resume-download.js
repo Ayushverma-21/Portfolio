@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Owner-only résumé download. The PDF lives in private/resume.pdf (bundled
+// Owner-only resume download. The PDF lives in private/resume.pdf (bundled
 // into this function via the includeFiles setting in vercel.json) and is
 // never served as a static public file. Access requires the server-only
 // RESUME_OWNER_PASSWORD environment variable.
@@ -39,7 +39,7 @@ export default async function handler(req, res) {
 
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
-    return res.status(405).json({ detail: 'Use GET to download the résumé.' });
+    return res.status(405).json({ detail: 'Use GET to download the resume.' });
   }
 
   const expected = process.env.RESUME_OWNER_PASSWORD?.trim();
@@ -87,11 +87,11 @@ export default async function handler(req, res) {
   }
 
   if (!data) {
-    console.error('Could not read the private résumé PDF.', {
+    console.error('Could not read the private resume PDF.', {
       tried: [...new Set(candidates)],
       code: lastError?.code,
     });
-    return res.status(500).json({ detail: 'Could not prepare the résumé download.' });
+    return res.status(500).json({ detail: 'Could not prepare the resume download.' });
   }
 
   res.setHeader('Content-Type', 'application/pdf');
