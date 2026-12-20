@@ -1,3 +1,8 @@
+import iamIcon from './assets/skills/aws-iam.svg?inline';
+import ec2Icon from './assets/skills/aws-ec2.svg?inline';
+import vpcIcon from './assets/skills/aws-vpc.svg?inline';
+import rdsIcon from './assets/skills/aws-rds.svg?inline';
+
 /** Technical skills displayed in the portfolio's Skills section. */
 export const SKILL_CATEGORIES = [
   {
@@ -64,6 +69,17 @@ export const SKILL_CATEGORIES = [
       { name: 'Apache Tomcat', icon: 'tomcat' },
       { name: 'Git', icon: 'git' },
       { name: 'Docker', icon: 'docker' },
+    ],
+  },
+  {
+    id: 'aws-cloud',
+    title: 'AWS Cloud',
+    type: 'badges',
+    technologies: [
+      { name: 'IAM', icon: iamIcon },
+      { name: 'EC2', icon: ec2Icon },
+      { name: 'VPC', icon: vpcIcon },
+      { name: 'RDS', icon: rdsIcon },
     ],
   },
   {
