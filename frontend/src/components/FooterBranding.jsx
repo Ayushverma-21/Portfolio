@@ -10,7 +10,7 @@ export default function FooterBranding({ profile = {} }) {
 
   return (
     <div data-footer-column data-footer-identity className="flex min-w-0 flex-col items-start">
-      <SiteLogo src="/logo-ink.png" />
+      <SiteLogo src="/logo-ink.png" loading="lazy" />
 
       <p className="mt-3 font-display text-xl leading-tight font-bold tracking-[-0.03em] text-ink sm:text-2xl">
         {name}

@@ -8,7 +8,6 @@ import { useGsapSplitTextReveal } from '../animations/useGsapSplitTextReveal.js'
 import { useGsapStaggerReveal } from '../animations/useGsapStaggerReveal.js';
 import { useSectionNavigation } from '../useSectionNavigation.js';
 import { usePageTransition } from '../usePageTransition.js';
-
 function ProjectsContent({ entranceRevision }) {
   const pageRef = useRef(null);
   useGsapSplitTextReveal(pageRef, '.projects-page-heading', {
@@ -38,6 +37,7 @@ function ProjectsContent({ entranceRevision }) {
             index={index}
             layoutClass=""
             reveal={false}
+            headingLevel={2}
           />
         ))}
       </div>

@@ -2,7 +2,9 @@
 import { safeUrl } from '../profile.js';
 import { useGsapCardReveal } from '../animations/useGsapCardReveal.js';
 import { useGsapImageHover } from '../animations/useGsapImageHover.js';
+import { PROJECT_IMAGE_SIZES } from '../utils/imageSources.js';
 import OptionalLink from './OptionalLink.jsx';
+import ResponsiveImage from './ResponsiveImage.jsx';
 import { Reveal } from './Reveal.jsx';
 import {
   AlertCircleIcon,
@@ -26,7 +28,13 @@ const ASPECT_CLASSES = [
   'aspect-[16/10]',
 ];
 
-export function ProjectCard({ project, index, layoutClass, reveal = true }) {
+export function ProjectCard({
+  project,
+  index,
+  layoutClass,
+  reveal = true,
+  headingLevel = 3,
+}) {
   const [imgFailed, setImgFailed] = useState(false);
   const cardRef = useRef(null);
   const screenshot = safeUrl(project.screenshot);
@@ -34,6 +42,8 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
   const aspectClass = ASPECT_CLASSES[index] || 'aspect-[16/10]';
   const isFeatured = index === 0;
   const hasScreenshot = Boolean(screenshot && !imgFailed);
+  const HeadingTag = `h${Math.min(Math.max(headingLevel, 2), 5)}`;
+  const ContributionHeadingTag = `h${Math.min(Math.max(headingLevel + 1, 3), 6)}`;
 
   useGsapCardReveal(cardRef, { enabled: reveal });
   useGsapImageHover(cardRef, 'img');
@@ -50,9 +60,10 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
         }`}
       >
         {hasScreenshot ? (
-          <img
+          <ResponsiveImage
             src={screenshot}
-            alt={`${project.title} screenshot`}
+            alt={`${project.title} — ${project.category} project screenshot`}
+            sizes={PROJECT_IMAGE_SIZES}
             loading="lazy"
             onError={() => setImgFailed(true)}
             className="h-full w-full object-contain"
@@ -76,9 +87,9 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
       </div>
 
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+        <HeadingTag className="font-display text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
           {project.title}
-        </h3>
+        </HeadingTag>
         <span className="shrink-0 text-xs font-medium tracking-[0.1em] uppercase text-ink-subtle">
           {project.category}
         </span>
@@ -89,7 +100,7 @@ export function ProjectCard({ project, index, layoutClass, reveal = true }) {
       </p>
       {project.contributions?.length > 0 && (
         <div className="mt-5">
-          <h4 className="text-sm font-semibold text-ink">My contributions</h4>
+          <ContributionHeadingTag className="text-sm font-semibold text-ink">My contributions</ContributionHeadingTag>
           <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink-muted">
             {project.contributions.map(item => <li key={item} className="flex gap-2"><span aria-hidden="true">•</span><span>{item}</span></li>)}
           </ul>

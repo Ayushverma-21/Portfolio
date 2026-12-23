@@ -4,11 +4,17 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "test": "node scripts/check-api.mjs && node scripts/check-navigation.mjs && node scripts/check-whatsapp.mjs",
+    "test": "node scripts/check-api.mjs && node scripts/check-navigation.mjs && node scripts/check-whatsapp.mjs && node scripts/check-seo.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:client": "vite build",
+    "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
+    "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
-    "generate:resume-preview": "python scripts/generate-resume-preview.py"
+    "generate:images": "python scripts/generate-optimized-images.py",
+    "generate:og": "python scripts/generate-og-image.py",
+    "generate:resume-preview": "python scripts/generate-resume-preview.py",
+    "generate:fonts": "node scripts/fetch-fonts.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

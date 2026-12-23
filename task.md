@@ -122,6 +122,15 @@ Phase 4 evidence: [VERIFICATION.md](VERIFICATION.md). Actual Java 21 and Postgre
 - [x] Record verification results and any unresolved content or environment blockers.
 - [x] Provide a concise final handoff with local preview details and outstanding requirements.
 
+## Phase 6 — Task 19: Navbar transition speed optimization
+
+- [x] Inspect the existing navbar animation and transition logic. The fixed navbar never scroll-hides; `useNavbarEntrance` ran a one-way WAAPI fade/slide-in (180ms, `ease-in-out`) when leaving Home — the only navbar show/hide transition in the app. Navbar background is a static gradient with no transition.
+- [x] Increase the navbar transition duration by 500ms: 180ms → **680ms**, implemented in `frontend/src/animations/useNavbarEntrance.js` as GSAP (`power2.inOut`) with `overwrite: "auto"` so rapid scroll-direction changes cannot conflict. Duration only — no added delay; the animation starts immediately when Home is left, and returning to Home still cancels to a fully visible, stationary navbar.
+- [x] Further increase by 200ms twice on request: 680ms → 880ms → **1080ms** total (`NAVBAR_ENTRANCE_DURATION_MS = 180 + 500 + 200 + 200`). Re-verified in headless Chrome: still mid-slide at 180ms, settles at ~1080–1114ms, rapid flips settle cleanly, mobile menu and reduced-motion behavior unchanged.
+- [x] Preserve first-page behavior and scope: navbar design, height, width, positioning, colors, typography, link order, page/section transition durations, hover durations, SEO, and all other GSAP animations unchanged.
+- [x] Verify in headless Chrome against the production preview (desktop 1440px and mobile 375px): Home load fully visible/stationary; leaving Home still mid-fade at 180ms and settled at ~680–706ms; rapid Home↔About flips settle cleanly with no residual transform; active nav item stays in sync through Skills/Projects/Training/Contact; mobile menu opens (~140ms) and closes via Escape; under `prefers-reduced-motion` the navbar is instantly stable with no animation.
+- [x] Run the production frontend build successfully after the change.
+
 ## Pending inputs
 
 - Remaining original request after the partial JournalApp description.
@@ -129,3 +138,27 @@ Phase 4 evidence: [VERIFICATION.md](VERIFICATION.md). Actual Java 21 and Postgre
 - Full content and assets for all four projects.
 - Résumé file or URL, GitHub URL, and LinkedIn URL.
 - Contact details and any additional verified achievements.
+
+## Phase 7 — Task 20: Complete production SEO implementation
+
+- [x] Centralize canonical origin (`https://www.ayushverma.me`), route metadata, robots directives, OG data, indexable/prerender routes, path normalization, and sitemap generation in shared frontend config/utilities (`src/config/seoConfig.js`, `src/utils/sitemap.js`, `src/utils/imageSources.js`).
+- [x] Set required homepage title/description and `/projects` title/description; keep scroll sections as non-routes; return `noindex, follow` 404 metadata with no canonical/OG URL/JSON-LD for unknown paths.
+- [x] Implement per-route head management for Vite dev/build, prerendered HTML, and SPA navigation without duplicate tags (`src/utils/seoHead.js`, `src/components/SEO.jsx`).
+- [x] Add verified JSON-LD (`WebSite`, `Person`, `BreadcrumbList`, `ProfilePage` on `/`, `CreativeWork` per project) sourced only from visible `profile.js`/`education.js` content (`src/utils/structuredData.js`).
+- [x] Add `robots.txt` with `User-agent: *`, `Allow: /`, `Disallow: /api/`, and `Sitemap: https://www.ayushverma.me/sitemap.xml`.
+- [x] Generate `dist/sitemap.xml` from the shared route list with only `https://www.ayushverma.me/` and `https://www.ayushverma.me/projects`; no hashes, redirects, localhost, or guessed `lastmod`.
+- [x] Create `public/og-image.png` (1200×630) matching branding with portrait, role, name, and domain; add absolute OG/Twitter metadata and favicon/apple-touch-icon.
+- [x] Add semantic HTML improvements (one H1 per page, ordered headings, labelled landmarks/sections, hidden decorative icons, descriptive links/controls, dialog/keyboard accessibility) without visual regressions.
+- [x] Add responsive AVIF/WebP image variants and `<picture>` component for logo, portrait, projects, certificates, and resume preview; eager/high-priority hero LCP image with matching homepage-only preload; lazy below-fold images with dimensions/alt text.
+- [x] Self-host Charis SIL and subset Material Symbols fonts with inlined `@font-face` CSS and preloads; remove runtime Google Fonts requests.
+- [x] Keep GSAP animations/timings intact while ensuring content is visible by default and with `prefers-reduced-motion`; clean up observers/ScrollTriggers on unmount.
+- [x] Add build-time React SSR prerendering for `/`, `/projects`, `404.html`, and sitemap (`src/entry-server.jsx`, `src/routes.jsx`, `scripts/prerender.mjs`) with hydration-safe head reconciliation.
+- [x] Update `vite.config.js`, `vercel.json`, `.gitignore`, and `.vercelignore` for clean URLs, 308 trailing-slash/`.html` redirects, hard 404, scoped immutable asset caching, correct robots/sitemap MIME types, and preserved existing `/api` function config.
+- [x] Fix contrast issues (subtle text token, primary resume preview button) and navbar accessible-name mismatch while preserving layout/design.
+- [x] Add `scripts/check-seo.mjs` to `npm test`; align stale `scripts/check-api.mjs` contact endpoint assertions with `/api/send-email`.
+- [x] Verify with `npm test` (API, navigation, WhatsApp, SEO checks pass) and `npm run build` (client + SSR + prerender passes).
+- [x] Verify local production preview routes/status codes/MIME types, headless Chrome metadata/headings/JSON-LD/images/responsive/theme/reduced-motion/navbar/dialogs/contact validation, and screenshots; no console errors (except expected 404 document log).
+- [x] Measure Lighthouse lab scores: mobile `/` 88 Performance / 100 A11y / 100 BP / 100 SEO; desktop `/` 99 / 100 / 100 / 100; mobile `/projects` 96 / 100 / 100 / 100. Mobile home 88 vs 90 target documented as local lab variance/remaining main-thread and image-sizing work.
+- [x] Document implementation, maintenance, GSC setup, verification, limitations, and post-deploy actions in `frontend/SEO_GUIDE.md` and `frontend/SEO_REPORT.md`.
+- [ ] Post-deploy (requires authorization): verify apex → www 308, production Vercel headers, live sitemap/robots/OG, Rich Results/social debuggers, and Google Search Console property verification/sitemap submission/request indexing.
+- [ ] Do not commit, push, or deploy without authorization.

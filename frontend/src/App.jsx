@@ -1,27 +1,21 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { profile, projects as catalog } from './profile.js';
+import { Route, Routes } from 'react-router-dom';
+import { profile } from './profile.js';
 import { RESUME_DOWNLOAD_ENDPOINT } from './resumeApi.js';
-import Hero from './components/Hero.jsx';
-import AboutSection from './components/AboutSection.jsx';
-import SelectedWorkSection from './components/SelectedWorkSection.jsx';
-import ContactSection from './components/ContactSection.jsx';
-import ResumeSection from './components/ResumeSection.jsx';
-import TrainingCertifications from './components/TrainingCertifications.jsx';
-import Footer from './components/Footer.jsx';
+import { HomePage, ProjectsPage } from './routes.jsx';
+import SEO from './components/SEO.jsx';
 import PageTransition from './components/PageTransition.jsx';
 import FloatingWhatsApp from './components/common/FloatingWhatsApp.jsx';
 import OwnerDownloadProvider from './components/OwnerDownloadProvider.jsx';
-import ProjectsPage from './pages/ProjectsPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 import { useGsapMicroInteractions } from './animations/useGsapMicroInteractions.js';
 
 export default function App() {
   useGsapMicroInteractions();
-  const projects = catalog;
   const navProfile = { ...profile, resume: RESUME_DOWNLOAD_ENDPOINT };
 
   return (
-    <BrowserRouter>
-      <OwnerDownloadProvider>
+    <OwnerDownloadProvider>
+      <SEO />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
@@ -31,44 +25,17 @@ export default function App() {
 
       <PageTransition>
         <Routes>
-          <Route
-            path="/"
-            element={<div className="page-transition-page">
-              <Hero
-                profile={navProfile}
-                projectCount={projects.length}
-              />
-
-              {/* Section order mirrors SITE_NAV_ITEMS: Home (Hero) → About
-                  (incl. Education, then Skills) → Projects showcase →
-                  Training & Certifications → Contact → Footer. The auxiliary
-                  Resume download section is retained after Projects. */}
-              <main id="main" tabIndex="-1" className="page-transition-content">
-                <AboutSection />
-                <SelectedWorkSection projects={projects} status="success" />
-                <ResumeSection />
-                <TrainingCertifications />
-                <ContactSection profile={profile} />
-              </main>
-
-              <Footer profile={profile} />
-            </div>}
-          />
-
+          <Route path="/" element={<HomePage profile={profile} navProfile={navProfile} />} />
           <Route
             path="/projects"
-            element={<ProjectsPage
-              profile={navProfile}
-              resumeUrl={navProfile.resume}
-              projectCount={projects.length}
-            />}
+            element={<ProjectsPage profile={navProfile} resumeUrl={navProfile.resume} />}
           />
+          <Route path="*" element={<NotFoundPage profile={profile} />} />
         </Routes>
       </PageTransition>
 
       {/* Centralized optional floating WhatsApp launcher; disabled by default. */}
       <FloatingWhatsApp />
-      </OwnerDownloadProvider>
-    </BrowserRouter>
+    </OwnerDownloadProvider>
   );
 }

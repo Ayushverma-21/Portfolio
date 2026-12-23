@@ -3,7 +3,9 @@ import { useGSAP } from '@gsap/react';
 import { gsap, MOTION_OK_QUERY } from '../animations/registerGsap.js';
 import { safeUrl } from '../profile.js';
 import { RESUME_PREVIEW_IMAGES, RESUME_PREVIEW_MANIFEST_URL } from '../resumeApi.js';
+import { RESUME_PREVIEW_SIZES } from '../utils/imageSources.js';
 import { acquireScrollLock, releaseScrollLock } from '../utils/scrollLock.js';
+import ResponsiveImage from './ResponsiveImage.jsx';
 import {
   CloseIcon,
   DownloadIcon,
@@ -317,10 +319,13 @@ export default function ResumePreviewModal({
               <div className="h-full overflow-auto px-3 py-4 sm:px-6 sm:py-6">
                 <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
                   {pages.map((src, index) => (
-                    <img
+                    <ResponsiveImage
                       key={src}
                       src={src}
                       alt={`Resume page ${index + 1}`}
+                      sizes={RESUME_PREVIEW_SIZES}
+                      loading="eager"
+                      decoding="async"
                       draggable="false"
                       onLoad={() => { if (index === 0) setLoadedSrc(src); }}
                       onError={() => setImageFailed(true)}

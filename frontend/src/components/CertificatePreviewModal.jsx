@@ -8,6 +8,8 @@ import {
   isPdfUrl,
 } from '../certificateUtils.js';
 import { CloseIcon, DownloadIcon, FileTextIcon, PlusIcon } from './Icons.jsx';
+import ResponsiveImage from './ResponsiveImage.jsx';
+import { CERTIFICATE_PREVIEW_SIZES } from '../utils/imageSources.js';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -250,9 +252,12 @@ export default function CertificatePreviewModal({ open = false, certificate = nu
               <div className="min-w-0">
                 {imagePreview ? (
                   <div className="flex min-h-[45dvh] max-h-[65dvh] w-full items-center justify-center overflow-auto rounded-sm border border-hairline bg-paper-alt p-3">
-                    <img
+                    <ResponsiveImage
                       src={source}
                       alt={`${title} original certificate`}
+                      sizes={CERTIFICATE_PREVIEW_SIZES}
+                      loading="eager"
+                      decoding="async"
                       onError={() => setImageFailed(true)}
                       className="mx-auto max-h-[60dvh] max-w-full object-contain transition-transform duration-150"
                       style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}

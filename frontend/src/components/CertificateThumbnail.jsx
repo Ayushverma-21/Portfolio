@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { safeUrl } from '../profile.js';
+import { CERTIFICATE_THUMB_SIZES } from '../utils/imageSources.js';
 import { FileTextIcon, GraduationCapIcon } from './Icons.jsx';
+import ResponsiveImage from './ResponsiveImage.jsx';
 
 export default function CertificateThumbnail({ src = '', pdfSrc = '', alt = '', title = 'Certificate' }) {
   const imageSrc = safeUrl(src);
@@ -19,9 +21,10 @@ export default function CertificateThumbnail({ src = '', pdfSrc = '', alt = '', 
       className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-sm border border-hairline bg-paper-alt"
     >
       {hasImage ? (
-        <img
+        <ResponsiveImage
           src={imageSrc}
           alt={alt || `${title} certificate preview`}
+          sizes={CERTIFICATE_THUMB_SIZES}
           loading="lazy"
           decoding="async"
           draggable="false"

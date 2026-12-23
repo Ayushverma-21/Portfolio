@@ -2,6 +2,7 @@ node_modules/
 .npm-cache/
 .browser-check/
 dist/
+dist-ssr/
 .env
 .env.*
 !.env.example

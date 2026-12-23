@@ -1,16 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 
+/**
+ * Scroll reveal that degrades safely: prerendered/SSR HTML is visible by
+ * default, so content stays readable without JavaScript. Only elements fully
+ * below the viewport are hidden after hydration and observed for reveal.
+ */
 export function Reveal({ children, className = '', delay = 0 }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!node) return undefined;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || typeof IntersectionObserver === 'undefined'
+    ) {
       setVisible(true);
-      return;
+      return undefined;
     }
+
+    const rect = node.getBoundingClientRect();
+    // Never hide content that is already in view or that a deep link may target.
+    if (rect.top < window.innerHeight || rect.bottom <= 0) {
+      setVisible(true);
+      return undefined;
+    }
+
+    setVisible(false);
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

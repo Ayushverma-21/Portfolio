@@ -12,6 +12,8 @@ export default function SkillIcon({ name, icon }) {
           alt=""
           width="28"
           height="28"
+          loading="lazy"
+          decoding="async"
           draggable="false"
           className="h-7 w-7 object-contain"
         />

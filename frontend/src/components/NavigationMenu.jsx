@@ -111,7 +111,7 @@ export default function NavigationMenu({ open, navItems, profile, resumeUrl, onC
           className="menu-panel-scroll pointer-events-auto relative max-h-[calc(100dvh-1.5rem)] w-full max-w-[1150px] overflow-y-auto rounded-2xl border border-white/10 bg-charcoal p-4 shadow-[0_24px_80px_rgba(0,0,0,0.55)] sm:max-h-[calc(100dvh-3rem)] sm:p-7"
         >
           <div data-menu-reveal className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-            <SiteLogo />
+            <SiteLogo loading="lazy" />
             <button
               ref={closeButtonRef}
               type="button"

@@ -55,7 +55,7 @@ export default function ResumeSection() {
                 aria-haspopup="dialog"
                 aria-expanded={previewOpen}
                 aria-label="Preview Resume"
-                className="group inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-burnt bg-burnt py-2 pr-1.5 pl-4 text-[11px] font-semibold tracking-[0.1em] text-white uppercase shadow-[0_14px_30px_rgba(184,51,19,0.32)] transition-colors duration-150 hover:border-burnt-deep hover:bg-burnt-deep hover:shadow-[0_18px_38px_rgba(184,51,19,0.38)] focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-2 focus-visible:ring-offset-paper-alt focus-visible:outline-none sm:flex-none sm:gap-3 sm:py-2.5 sm:pr-2.5 sm:pl-5 sm:text-xs xl:min-h-[52px] xl:gap-3.5 xl:pl-6 xl:text-sm xl:tracking-[0.14em]"
+                className="group inline-flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-burnt-deep bg-burnt-deep py-2 pr-1.5 pl-4 text-[11px] font-semibold tracking-[0.1em] text-white uppercase shadow-[0_14px_30px_rgba(184,51,19,0.32)] transition-colors duration-150 hover:border-[#9c2f0e] hover:bg-[#9c2f0e] hover:shadow-[0_18px_38px_rgba(184,51,19,0.38)] focus-visible:ring-2 focus-visible:ring-burnt focus-visible:ring-offset-2 focus-visible:ring-offset-paper-alt focus-visible:outline-none sm:flex-none sm:gap-3 sm:py-2.5 sm:pr-2.5 sm:pl-5 sm:text-xs xl:min-h-[52px] xl:gap-3.5 xl:pl-6 xl:text-sm xl:tracking-[0.14em]"
               >
                 <span aria-hidden="true" className="sm:hidden">Preview</span>
                 <span aria-hidden="true" className="hidden sm:inline">Preview Resume</span>

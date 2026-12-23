@@ -30,8 +30,8 @@ export default function AboutSection() {
         </Reveal>
         {/* Education stays inside About (before Skills) so the nav sequence
             runs About → Skills without an interrupting top-level section. */}
-        <div className="mt-12 border-t border-hairline pt-8">
-          <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Education</h2>
+        <section aria-labelledby="education-title" className="mt-12 border-t border-hairline pt-8">
+          <h2 id="education-title" className="font-display text-3xl tracking-tight sm:text-4xl">Education</h2>
           <div
             data-gsap-education
             className="mt-5 grid auto-rows-fr grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
@@ -40,15 +40,15 @@ export default function AboutSection() {
               <EducationCard key={qualification.id} education={qualification} />
             ))}
           </div>
-        </div>
-        <div id="skills" className="mt-12 border-t border-hairline pt-8">
-          <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Technical Skills</h2>
+        </section>
+        <section id="skills" aria-labelledby="skills-title" className="mt-12 border-t border-hairline pt-8">
+          <h2 id="skills-title" className="font-display text-3xl tracking-tight sm:text-4xl">Technical Skills</h2>
           <div className="mt-5 grid auto-rows-fr grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-5">
             {SKILL_CATEGORIES.map((category) => (
               <SkillCategoryCard key={category.id} category={category} />
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </section>
   );

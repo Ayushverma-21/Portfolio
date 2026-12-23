@@ -6,8 +6,10 @@ import { useGsapMediaReveal } from '../animations/useGsapMediaReveal.js';
 import { useGsapSplitTextReveal } from '../animations/useGsapSplitTextReveal.js';
 import { useNavbarEntrance } from '../animations/useNavbarEntrance.js';
 import { usePageTransition } from '../usePageTransition.js';
+import { PORTRAIT_SIZES } from '../utils/imageSources.js';
 import ContactCard from './ContactCard.jsx';
 import PortfolioNavbar from './PortfolioNavbar.jsx';
+import ResponsiveImage from './ResponsiveImage.jsx';
 
 export default function Hero({ profile, projectCount = 4 }) {
   const { transitionTo } = usePageTransition();
@@ -50,7 +52,17 @@ export default function Hero({ profile, projectCount = 4 }) {
       <div className="hero-original-content page-transition-content">
         {hasPortrait && (
           <div className="hero-original-portrait animate-media-reveal">
-            <img src={portraitUrl} alt="Portrait of Ayush Verma" width="1254" height="1254" fetchPriority="high" onError={() => setPortraitFailed(true)} />
+            <ResponsiveImage
+              src={portraitUrl}
+              alt="Portrait of Ayush Verma, Software Engineer"
+              width={1254}
+              height={1254}
+              sizes={PORTRAIT_SIZES}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              onError={() => setPortraitFailed(true)}
+            />
           </div>
         )}
         <div className="hero-original-intro animate-hero-rise">

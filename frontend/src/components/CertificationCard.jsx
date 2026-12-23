@@ -59,6 +59,8 @@ export default function CertificationCard({ certification = {}, onViewCertificat
           <img
             src={organizationLogo}
             alt={`${organization || 'Issuing organization'} logo`}
+            width="48"
+            height="48"
             loading="lazy"
             decoding="async"
             onError={() => setLogoFailed(true)}
@@ -74,9 +76,9 @@ export default function CertificationCard({ certification = {}, onViewCertificat
         )}
 
         <div className="min-w-0">
-          <h3 id={titleId} className="break-words font-display text-xl leading-snug font-semibold tracking-[-0.02em] text-ink">
+          <h4 id={titleId} className="break-words font-display text-xl leading-snug font-semibold tracking-[-0.02em] text-ink">
             {certification.title}
-          </h3>
+          </h4>
           {organization && <p className="mt-1 break-words text-sm leading-relaxed font-medium text-ink">{organization}</p>}
           {supportingOrganization && (
             <p className="mt-1 break-words text-xs leading-relaxed text-ink-muted">{supportingOrganization}</p>

@@ -68,7 +68,6 @@ function NavigationBar({
             <a
               key={item.label}
               href={item.href}
-              aria-label={item.label}
               aria-current={item.active && enabled && !menuOpen ? 'location' : undefined}
               title={item.label}
               onClick={(event) => onNavigate(event, item)}

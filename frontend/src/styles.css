@@ -1,5 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --color-burnt: #d84b1e;
@@ -10,7 +9,7 @@
   --color-paper-alt: #ede5dc;
   --color-ink: #161413;
   --color-ink-muted: #5b514c;
-  --color-ink-subtle: #82766f;
+  --color-ink-subtle: #6f645d;
   --color-charcoal: #121110;
   --color-charcoal-soft: #1d1b19;
   --color-hairline: rgba(22, 20, 19, 0.14);
@@ -134,7 +133,7 @@
 .hero-original-social { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
 .hero-original-social:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero-original-contact { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--color-charcoal); box-shadow: 0 16px 36px #0003; }
-.hero-original-contact > img { width: 48px; height: 48px; object-fit: cover; object-position: top; background: var(--color-burnt); }
+.hero-original-contact > img, .hero-original-contact > picture > img { width: 48px; height: 48px; object-fit: cover; object-position: top; background: var(--color-burnt); }
 .hero-original-contact span span, .hero-original-contact strong { display: block; font-size: 14px; }
 .hero-original-contact-label { color: #d4cbc7; }
 .hero-original-contact:hover { background: #29221e; }

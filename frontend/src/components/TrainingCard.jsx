@@ -25,6 +25,8 @@ function OrganizationLogo({ src = '', name = '' }) {
       <img
         src={logoSrc}
         alt=""
+        width="40"
+        height="40"
         loading="lazy"
         decoding="async"
         onError={() => setFailed(true)}

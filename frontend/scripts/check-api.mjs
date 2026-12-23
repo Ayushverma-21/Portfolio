@@ -76,20 +76,20 @@ try {
   );
 
   globalThis.fetch = async (url, options) => {
-    assert.equal(url, '/api/contact');
+    assert.equal(url, '/api/send-email');
     assert.equal(options.method, 'POST');
     return new Response(
-      JSON.stringify({ id: 1, status: 'received', message: 'Saved.' }),
-      { status: 201 },
+      JSON.stringify({ message: 'Thanks for reaching out. Your message has been sent.' }),
+      { status: 200 },
     );
   };
-  const saved = await submitContactMessage({
+  const sent = await submitContactMessage({
     name: 'Recruiter',
     email: 'recruiter@example.com',
     subject: 'Role',
     message: 'Interested in discussing a backend role.',
   });
-  assert.equal(saved.status, 'received');
+  assert.equal(sent.message, 'Thanks for reaching out. Your message has been sent.');
 
   globalThis.fetch = async () =>
     new Response(
